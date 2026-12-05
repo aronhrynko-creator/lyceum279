@@ -495,6 +495,13 @@ footer{padding:22px var(--pad) 30px;font-size:13px;background:#0b0f2a;color:rgba
   footer{padding-bottom:96px}
 }
 
+
+@media (pointer:coarse){
+  .viewer,.viewer *{touch-action:none}
+  .viewer .route{touch-action:pan-x}
+  .viewer .room{pointer-events:none}
+  .model,.model *{touch-action:none}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
@@ -858,7 +865,7 @@ footer{padding:22px var(--pad) 30px;font-size:13px;background:#0b0f2a;color:rgba
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="pano.js?v=4"></script><script src="model.js?v=4"></script><script src="reader.js?v=4"></script>
+<script src="pano.js?v=6"></script><script src="model.js?v=5"></script><script src="reader.js?v=5"></script>
 <script>
 const isTouch=matchMedia('(pointer:coarse)').matches;
 if(isTouch)document.documentElement.classList.add('touch');
@@ -879,7 +886,7 @@ const ROOMS=[
 
 /* ===== перший екран ===== */
 const hero=document.getElementById('hero');
-const heroPano=new Pano(document.getElementById('heroCanvas'),{yaw:150,pitch:-90,fov:150,autoRotate:2.2,minFov:45,maxFov:110,maxDpr:isTouch?1.5:2});
+const heroPano=new Pano(document.getElementById('heroCanvas'),{yaw:150,pitch:-90,fov:150,autoRotate:2.2,minFov:45,maxFov:110,maxDpr:isTouch?1.5:2,scrollPass:true});
 if(heroPano.failed){document.documentElement.classList.add('nogl');hero.classList.add('ready');}
 else{
   heroPano.dist=1;
@@ -940,13 +947,35 @@ new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;go
 function goWalk(id){started=true;document.getElementById('walk').scrollIntoView({behavior:'smooth'});setTimeout(()=>go(ROOMS.findIndex(r=>r.id===id),cur<0),cur<0?0:600);}
 
 /* нахил телефону */
-const gyroBtn=document.getElementById('gyroBtn');let gyro=null;
+const gyroBtn=document.getElementById('gyroBtn');let gyro=null,gyroRaf=0,gDrag=false,gFix=null;
+walk.c.addEventListener('pointerdown',()=>gDrag=true,{passive:true});
+addEventListener('pointerup',()=>{if(gDrag&&gFix)gFix();gDrag=false;},{passive:true});addEventListener('pointercancel',()=>{gDrag=false;},{passive:true});
+// Напрям погляду рахуємо з повної орієнтації телефона (кватерніон), а не з «сирого» компаса:
+// так немає перевороту на 180°, коли телефон тримають вертикально. Плюс згладжування.
+const gQ=()=>({q:new THREE.Quaternion(),e:new THREE.Euler(),q1:new THREE.Quaternion(-Math.sqrt(.5),0,0,Math.sqrt(.5)),q0:new THREE.Quaternion(),z:new THREE.Vector3(0,0,1),f:new THREE.Vector3()});
+function devDir(ev,G){
+  const D=Math.PI/180,orient=(screen.orientation&&screen.orientation.angle||window.orientation||0)*D;
+  G.e.set(ev.beta*D,ev.alpha*D,-ev.gamma*D,'YXZ');G.q.setFromEuler(G.e);G.q.multiply(G.q1);G.q.multiply(G.q0.setFromAxisAngle(G.z,-orient));
+  G.f.set(0,0,-1).applyQuaternion(G.q);
+  return{yaw:Math.atan2(G.f.x,-G.f.z),pitch:Math.asin(Math.max(-1,Math.min(1,G.f.y)))};
+}
 gyroBtn.onclick=async()=>{
-  if(gyro){removeEventListener('deviceorientation',gyro);gyro=null;gyroBtn.classList.remove('on');walk.auto=1.2;return;}
+  if(gyro){removeEventListener('deviceorientation',gyro);gyro=null;cancelAnimationFrame(gyroRaf);gyroBtn.classList.remove('on');walk.auto=1.2;return;}
+  if(!window.THREE)return;
   if(window.DeviceOrientationEvent?.requestPermission){try{if(await DeviceOrientationEvent.requestPermission()!=='granted')return;}catch(e){return;}}
-  let a0=null,y0=0;walk.auto=0;
-  gyro=e=>{if(e.alpha==null)return;if(a0===null){a0=e.alpha;y0=walk.yaw*180/Math.PI;}
-    walk.lookAt(y0-(e.alpha-a0),Math.max(-80,Math.min(80,e.beta-80)));};
+  const G=gQ();let off=null,tY=walk.yaw,tP=walk.pitch;walk.auto=0;
+  gyro=ev=>{if(ev.alpha==null||ev.beta==null)return;const d=devDir(ev,G);
+    if(off===null)off=walk.yaw-d.yaw;      // починаємо з того місця, куди вже дивилися
+    tY=d.yaw+off;tP=Math.max(-1.45,Math.min(1.45,d.pitch));};
+  const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+  const step=()=>{ // плавно доганяємо ціль; різниця кута — найкоротшим шляхом
+    if(gDrag){gyroRaf=requestAnimationFrame(step);return;}
+    const dy=wrap(tY-walk.yaw),dp=tP-walk.pitch;
+    if(Math.abs(dy)>1e-4||Math.abs(dp)>1e-4){walk.yaw+=dy*.22;walk.pitch+=dp*.22;walk.dirty=true;walk._kick();}
+    gyroRaf=requestAnimationFrame(step);};
+  gyroRaf=requestAnimationFrame(step);
+  // якщо людина тягне пальцем — зсуваємо «нуль», щоб не смикало назад
+  gFix=()=>{if(gyro&&off!==null){off+=wrap(walk.yaw-tY);tY=walk.yaw;tP=walk.pitch;}};
   addEventListener('deviceorientation',gyro);gyroBtn.classList.add('on');
 };
 

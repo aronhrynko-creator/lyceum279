@@ -65,16 +65,26 @@ class Pano{
   _bind(){
     const c=this.c;let down=null,last=null,pts=new Map(),pinch0=0,fov0=0;
     c.style.touchAction=this.opt.touchAction||'pan-y';
-    c.addEventListener('pointerdown',e=>{pts.set(e.pointerId,e);if(pts.size===2){const[a,b]=[...pts.values()];pinch0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);fov0=this.fov;}
-      down={x:e.clientX,y:e.clientY,t:performance.now(),moved:false};last={x:e.clientX,y:e.clientY,t:performance.now()};this.vy=this.vp=0;this.idle=performance.now();c.setPointerCapture?.(e.pointerId);c.classList.add('grab');});
+    let mode=null,sv=0,sl=null,mom=0;const scrollMode=this.opt.scrollPass&&('ontouchstart' in window);
+    if(scrollMode)c.style.touchAction='none';
+    c.addEventListener('pointerdown',e=>{cancelAnimationFrame(mom);mode=null;sv=0;sl={y:e.clientY,t:performance.now()};pts.set(e.pointerId,e);if(pts.size===2){const[a,b]=[...pts.values()];pinch0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);fov0=this.fov;}
+      down={x:e.clientX,y:e.clientY,t:performance.now(),moved:false};last={x:e.clientX,y:e.clientY,t:performance.now()};this.vy=this.vp=0;this.idle=performance.now();try{c.setPointerCapture(e.pointerId);}catch(_){}c.classList.add('grab');});
     c.addEventListener('pointermove',e=>{if(!down)return;pts.set(e.pointerId,e);
       if(pts.size===2){const[a,b]=[...pts.values()];const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(pinch0)this.setFov(fov0*pinch0/d);return;}
+      if(scrollMode&&e.pointerType==='touch'&&pts.size<2){
+        const tx=e.clientX-down.x,ty=e.clientY-down.y;
+        if(!mode&&Math.hypot(tx,ty)>9)mode=Math.abs(ty)>Math.abs(tx)*1.6?'scroll':'rotate';
+        if(!mode)return;
+        if(mode==='scroll'){const d=e.clientY-sl.y,now=performance.now();window.scrollBy(0,-d);sv=sv*.6+(-d/Math.max(8,now-sl.t))*.4;sl={y:e.clientY,t:now};last={x:e.clientX,y:e.clientY,t:now};down.moved=true;return;}
+      }
       const k=this.fov*D2R/c.clientHeight;const dx=e.clientX-last.x,dy=e.clientY-last.y;
       if(Math.abs(e.clientX-down.x)+Math.abs(e.clientY-down.y)>4)down.moved=true;
       this.yaw-=dx*k;this.pitch+=dy*k;this._clamp();
       const dt=Math.max(8,performance.now()-last.t);const cap=.035;const nvy=Math.max(-cap,Math.min(cap,-dx*k/dt*16)),nvp=Math.max(-cap,Math.min(cap,dy*k/dt*16));this.vy=this.vy*.55+nvy*.45;this.vp=this.vp*.55+nvp*.45;
       last={x:e.clientX,y:e.clientY,t:performance.now()};this.idle=performance.now();this.dirty=true;this._kick();});
-    const up=e=>{if(last&&performance.now()-last.t>90){this.vy=0;this.vp=0;}pts.delete(e.pointerId);if(pts.size<2)pinch0=0;if(!pts.size){c.classList.remove('grab');
+    const up=e=>{
+      if(mode==='scroll'){this.vy=this.vp=0;let v=sv*16;const go=()=>{if(Math.abs(v)<.5)return;window.scrollBy(0,v);v*=.95;mom=requestAnimationFrame(go);};if(performance.now()-sl.t<90)mom=requestAnimationFrame(go);}
+      if(last&&performance.now()-last.t>90){this.vy=0;this.vp=0;}pts.delete(e.pointerId);if(pts.size<2)pinch0=0;if(!pts.size){c.classList.remove('grab');
       if(down&&!down.moved&&this.onpick){const r=c.getBoundingClientRect();this.onpick(this.pick(e.clientX-r.left,e.clientY-r.top));}down=null;this._kick();}};
     c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
     if(this.opt.wheel)c.addEventListener('wheel',e=>{e.preventDefault();this.setFov(this.fov*(1+e.deltaY*.0012));},{passive:false});
