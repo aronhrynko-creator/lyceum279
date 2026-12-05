@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ліцей № 279 імені Петра Григоренка — Київ, Жуляни</title>
+<meta name="description" content="Ліцей № 279 імені Петра Григоренка м. Києва. Жуляни, вул. Сергія Колоса, 50. Прогулянка школою в 360°, вступ, гуртки, новини, контакти.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;700&family=Caveat:wght@500;700&family=Marck+Script&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="pano/yard/1024/b.jpg">
+<style>
+:root{
+  --ink:#1b2233;--muted:rgba(27,34,51,.66);--line:rgba(27,34,51,.14);
+  --cream:#f6f0e4;--paper:#fffaf0;--yellow:#f2b33d;--yellow2:#f7cf6a;--blue:#2f6fd6;--navy:#11163a;--board:#1f3b33;--chalk:#f4f1e6;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Geologica,system-ui,sans-serif;font-weight:300;color:var(--ink);background:var(--cream);line-height:1.55;font-size:clamp(16px,1.15vw,18px);overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+
+/* ---------- верх ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad);color:#fff;transition:background .35s,color .35s}
+header.solid{background:rgba(246,240,228,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink)}
+header.dark{background:rgba(17,22,58,.78);color:#fff}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:500}
+.logo .mark{width:42px;height:42px;flex:none;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.logo:hover .mark{transform:rotate(-8deg) scale(1.05)}
+.logo small{display:block;font-weight:300;font-size:12px;opacity:.75;line-height:1.1}
+nav{display:flex;gap:clamp(12px,2vw,28px);font-size:15px}
+nav a{text-decoration:none;opacity:.85;position:relative}
+nav a:hover{opacity:1}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:2px;background:currentColor;transition:right .25s}
+nav a:hover::after{right:0}
+#menuBtn{display:none;background:none;border:0;font-size:15px;padding:8px 0;cursor:pointer}
+
+/* ---------- загальне ---------- */
+section{position:relative;padding:clamp(90px,13vh,140px) var(--pad)}
+.wrap{max-width:1300px;margin:0 auto}
+.time{font-family:Caveat,cursive;font-size:clamp(26px,2.4vw,34px);font-weight:700;color:var(--blue);display:inline-block;transform:rotate(-2deg)}
+.dark .time{color:var(--yellow2)}
+h1{font-weight:500;font-size:clamp(40px,6.4vw,100px);line-height:.98;letter-spacing:-.025em}
+h2{font-weight:500;font-size:clamp(32px,4.2vw,62px);line-height:1.04;letter-spacing:-.02em;margin:.1em 0 .4em}
+h3{font-weight:500;font-size:clamp(19px,1.5vw,23px);line-height:1.25}
+.lead{font-size:clamp(18px,1.5vw,22px);max-width:34em;color:var(--muted)}
+.dark{background:var(--navy);color:#f5f3ee}
+.dark .lead,.dark .muted{color:rgba(245,243,238,.72)}
+.muted{color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;background:var(--yellow);color:var(--ink);text-decoration:none;font-weight:500;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(0,0,0,.4)}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,.5)}
+.btn.dark-btn{background:var(--ink);color:#fff}
+
+/* ---------- 1. перший екран: 360° подвір'я ---------- */
+#hero{height:100vh;height:100svh;min-height:560px;padding:0;overflow:hidden;background:var(--navy);color:#fff}
+#hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#hero canvas.grab,.viewer canvas.grab{cursor:grabbing}
+#hero .shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(10,14,40,.72) 0%,rgba(10,14,40,.35) 38%,rgba(10,14,40,0) 62%),linear-gradient(0deg,rgba(10,14,40,.7) 0%,rgba(10,14,40,0) 45%)}
+#hero .text{position:absolute;left:var(--pad);bottom:clamp(36px,9vh,96px);max-width:min(760px,88vw);pointer-events:none}
+#hero .text>*{pointer-events:auto}
+#hero .kicker{display:inline-flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;opacity:.85;margin-bottom:18px}
+#hero .kicker i{width:28px;height:1.5px;background:currentColor}
+#hero h1{text-shadow:0 2px 30px rgba(0,0,0,.35)}
+#hero h1 em{font-style:normal;color:var(--yellow2)}
+#hero p{font-size:clamp(17px,1.4vw,21px);opacity:.9;margin:18px 0 26px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+#hero .intro{opacity:0;transform:translateY(20px);transition:opacity 1s ease,transform 1s ease}
+#hero.ready .intro{opacity:1;transform:none}
+#hero.ready .intro:nth-child(2){transition-delay:.12s}#hero.ready .intro:nth-child(3){transition-delay:.24s}#hero.ready .intro:nth-child(4){transition-delay:.36s}
+#loader{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px;transition:opacity .8s;pointer-events:none}
+#loader span{display:flex;align-items:center;gap:12px}
+#loader i{width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#hero.ready #loader{opacity:0}
+.drag{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:14px;pointer-events:none;
+  opacity:0;transition:opacity .6s;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+#hero.ready .drag{opacity:1;transition-delay:1.6s}
+#hero.dragged .drag{opacity:0;transition-delay:0s}
+.drag svg{width:46px;animation:swipe 2.4s ease-in-out infinite}
+@keyframes swipe{0%,100%{transform:translateX(-22px) rotate(-8deg)}50%{transform:translateX(22px) rotate(8deg)}}
+/* мітки на панорамі */
+.hs{position:absolute;left:0;top:0;z-index:3;display:none;align-items:center;gap:10px;margin:-17px 0 0 -17px;cursor:pointer;background:none;border:0;color:#fff;
+  font-size:14px;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.6);will-change:transform}
+.hs.on{display:flex}
+.hs i{position:relative;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:2px solid #fff;flex:none}
+.hs i::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--yellow)}
+.hs i::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:pulse 2s ease-out infinite}
+@keyframes pulse{from{transform:scale(.6);opacity:1}to{transform:scale(1.5);opacity:0}}
+.hs span{background:rgba(10,14,40,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px;white-space:nowrap;text-shadow:none;transition:background .2s}
+.hs:hover span{background:var(--yellow);color:var(--ink)}
+#bell{position:absolute;right:var(--pad);bottom:clamp(36px,9vh,96px);display:flex;align-items:center;gap:14px;padding:12px 18px 12px 14px;border-radius:18px;max-width:330px;
+  background:rgba(10,14,40,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:14px;border:1px solid rgba(255,255,255,.15)}
+#bell .ico{width:38px;height:38px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;flex:none}
+#bell .ico svg{width:20px;transform-origin:50% 10%}
+#bell.ring .ico svg{animation:ring 1.2s ease-in-out infinite}
+@keyframes ring{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(18deg)}20%{transform:rotate(-16deg)}30%{transform:rotate(12deg)}40%{transform:rotate(-8deg)}}
+#bell b{font-weight:500}
+#bell .bar{height:4px;border-radius:4px;background:rgba(255,255,255,.2);margin-top:6px;overflow:hidden}
+#bell .bar i{display:block;height:100%;background:var(--yellow);width:0;transition:width .5s}
+.nogl #hero canvas{display:none}
+.nogl #hero{background:url(img/last-bell.jpg) center/cover}
+
+/* ---------- 2. цифри ---------- */
+#about{padding-bottom:60px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,3vw,40px);margin-top:46px}
+.stat{border-top:1.5px solid var(--line);padding-top:16px}
+.stat b{display:block;font-weight:500;font-size:clamp(46px,5.4vw,84px);line-height:1;letter-spacing:-.035em}
+.stat span{font-size:15px;color:var(--muted)}
+
+/* ---------- 3. прогулянка 360° ---------- */
+#walk{padding-top:clamp(80px,11vh,120px)}
+.walkhead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:28px}
+.viewer{position:relative;height:min(80vh,780px);min-height:420px;border-radius:28px;overflow:hidden;background:#0a0e28;box-shadow:0 50px 100px -40px rgba(0,0,0,.7);isolation:isolate}
+.viewer canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.viewer.full{position:fixed;inset:0;height:auto;z-index:100;border-radius:0}
+.room{position:absolute;left:22px;top:22px;z-index:4;max-width:min(380px,calc(100% - 100px));padding:18px 20px;border-radius:20px;
+  background:rgba(10,14,40,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);transition:opacity .4s,transform .4s}
+.room.swap{opacity:0;transform:translateY(-8px)}
+.room small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.room h3{font-size:clamp(22px,2vw,30px);margin:4px 0 6px}
+.room p{font-size:15px;opacity:.85}
+.ctrls{position:absolute;right:18px;top:18px;z-index:4;display:flex;flex-direction:column;gap:8px}
+.ctrls button{width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(10,14,40,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:#fff;cursor:pointer;display:grid;place-items:center;font-size:20px;transition:background .2s}
+.ctrls button:hover{background:rgba(255,255,255,.2)}
+.ctrls svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#gyroBtn{display:none}
+.touch #gyroBtn{display:grid}
+#gyroBtn.on{background:var(--yellow);color:var(--ink)}
+.arrow{position:absolute;top:50%;z-index:4;width:56px;height:56px;margin-top:-28px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--ink);cursor:pointer;
+  display:grid;place-items:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);transition:transform .2s,background .2s}
+.arrow:hover{transform:scale(1.08);background:var(--yellow)}
+.arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.arrow.prev{left:18px}.arrow.next{right:18px}
+/* маршрут як лінія метро */
+.route{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:50px 26px 20px;background:linear-gradient(0deg,rgba(10,14,40,.85),rgba(10,14,40,0));overflow-x:auto;scrollbar-width:none}
+.route::-webkit-scrollbar{display:none}
+.route ol{list-style:none;display:flex;min-width:max-content;position:relative}
+.route ol::before{content:"";position:absolute;left:12px;right:12px;top:11px;height:3px;background:rgba(255,255,255,.25);border-radius:3px}
+.route .fill{position:absolute;left:12px;top:11px;height:3px;background:var(--yellow);border-radius:3px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.route li{position:relative;flex:1}
+.route button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:none;border:0;color:#fff;cursor:pointer;padding:0 22px 0 0;font-size:14px;text-align:left;white-space:nowrap;opacity:.7;transition:opacity .2s}
+.route button:hover,.route button[aria-current=true]{opacity:1}
+.route button i{width:25px;height:25px;border-radius:50%;background:var(--navy);border:3px solid rgba(255,255,255,.55);transition:all .3s}
+.route button[aria-current=true] i{background:var(--yellow);border-color:#fff;box-shadow:0 0 0 6px rgba(242,179,61,.3)}
+.route button.seen i{border-color:var(--yellow)}
+.walknote{font-size:13px;margin-top:14px;opacity:.55}
+
+
+/* ---------- 3D-модель ---------- */
+#model{padding-top:clamp(80px,11vh,120px);padding-bottom:40px}
+.modelhead{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:28px}
+.modelhead h2{margin-bottom:0}
+.model{position:relative;height:min(74vh,720px);min-height:420px;border-radius:28px;overflow:hidden;background:#cfe3f2;box-shadow:0 50px 100px -50px rgba(27,34,51,.5);isolation:isolate}
+.model canvas{display:block;cursor:grab}
+.model canvas:active{cursor:grabbing}
+.mctrls{position:absolute;right:18px;top:18px;z-index:4;display:flex;flex-direction:column;gap:8px}
+.mctrls button{width:44px;height:44px;border-radius:14px;border:0;background:rgba(255,255,255,.85);color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}
+.mctrls svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.mhint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:4;font-size:13px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.8);pointer-events:none}
+.mtouch{display:none}
+.mlabel{position:absolute;left:0;top:0;z-index:3;display:none;align-items:center;gap:8px;margin:-14px 0 0 -14px;background:none;border:0;cursor:pointer;font-size:13px;font-weight:500;color:var(--ink);will-change:transform}
+.mlabel.on{display:flex}
+.mlabel i{position:relative;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.3);flex:none}
+.mlabel i::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--yellow)}
+.mlabel i::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #fff;animation:pulse 2s ease-out infinite}
+.mlabel span{background:#fff;padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px -6px rgba(0,0,0,.35);white-space:nowrap;transition:background .2s}
+.mlabel:hover span{background:var(--yellow)}
+
+/* ---------- цінності ---------- */
+#values{overflow:hidden}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center;margin-top:20px}
+.vlist{list-style:none;counter-reset:v}
+.vlist li{counter-increment:v;display:flex;align-items:baseline;gap:22px;padding:12px 0;border-bottom:1.5px solid var(--line);font-size:clamp(28px,3.4vw,50px);font-weight:400;letter-spacing:-.02em;line-height:1.1;
+  opacity:0;transform:translateX(-30px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.vlist li::before{content:counter(v,decimal-leading-zero);font-size:14px;font-weight:400;color:var(--muted);width:24px;flex:none}
+.vlist li b{font-weight:700;color:var(--yellow)}
+.values.in .vlist li{opacity:1;transform:none}
+.hand{position:relative;min-height:420px;font-family:"Marck Script",Caveat,cursive;color:#1d3fa3}
+.hand .q{position:absolute;left:4%;top:6%;font-size:clamp(30px,3vw,44px);transform:rotate(-6deg)}
+.hand .yes{position:absolute;left:18%;top:26%;font-family:Caveat,cursive;font-weight:700;font-size:clamp(140px,17vw,260px);line-height:1;color:#d63a2a;transform:rotate(-8deg);
+  clip-path:inset(0 100% 0 0);transition:clip-path 1.1s steps(14,end) .9s}
+.hand svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hand path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hand .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1s ease}
+.values.in .hand .yes{clip-path:inset(0 -10% 0 0)}
+.values.in .hand .draw{stroke-dashoffset:0}
+.values.in .hand .d1{transition-delay:.3s}.values.in .hand .d2{transition-delay:2.1s}.values.in .hand .d3{transition-delay:2.5s}
+.hand .sign{position:absolute;right:6%;bottom:4%;font-size:clamp(24px,2.2vw,32px);transform:rotate(-4deg);opacity:0;transition:opacity .8s 2.9s}
+.values.in .hand .sign{opacity:.85}
+
+
+/* ---------- питання й відповіді ---------- */
+#faq .faqtop{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;margin:26px 0 30px}
+.fsearch{flex:1;min-width:240px;max-width:460px;position:relative}
+.fsearch input{width:100%;font:inherit;font-size:17px;padding:15px 18px 15px 48px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+.fsearch input:focus{border-color:var(--yellow);box-shadow:0 0 0 4px rgba(242,179,61,.25)}
+.fsearch svg{position:absolute;left:18px;top:50%;width:18px;height:18px;margin-top:-9px;fill:none;stroke:var(--muted);stroke-width:2}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line);background:none;border-radius:999px;padding:8px 15px;font-size:14px;cursor:pointer;transition:all .2s}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.faqlist{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.qa{background:var(--paper);border-radius:20px;box-shadow:0 18px 40px -30px rgba(0,0,0,.35);overflow:hidden;transition:box-shadow .3s}
+.qa[open]{box-shadow:0 26px 50px -30px rgba(0,0,0,.45)}
+.qa summary{list-style:none;cursor:pointer;display:flex;gap:16px;align-items:flex-start;padding:20px 22px;font-weight:500;font-size:clamp(17px,1.3vw,19px);line-height:1.35}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .ic{flex:none;width:30px;height:30px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-size:20px;line-height:1;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.qa[open] summary .ic{transform:rotate(45deg)}
+.qa summary small{display:block;font-weight:400;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.qa .ans{padding:0 22px 22px 68px;font-size:16px;color:rgba(27,34,51,.82)}
+.qa .ans ul{padding-left:18px;margin:8px 0}
+.qa .ans li{margin:4px 0}
+.qa .ans .ref{display:inline-block;margin-top:10px;font-size:13px;color:var(--blue);cursor:pointer;border-bottom:1px solid}
+.qa.hide{display:none}
+.faqempty{display:none;font-family:Caveat,cursive;font-size:28px;color:var(--muted);padding:20px 0}
+.faqnote{font-size:13px;color:var(--muted);margin-top:22px}
+mark{background:rgba(242,179,61,.45);color:inherit;border-radius:3px;padding:0 2px}
+
+/* ---------- статут ---------- */
+#statut{background:#efe6d3}
+.st-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(30px,5vw,70px);align-items:start;margin-top:30px}
+.toc{list-style:none;counter-reset:t}
+.toc li{counter-increment:t}
+.toc button{width:100%;text-align:left;display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:baseline;background:none;border:0;border-bottom:1.5px solid var(--line);padding:16px 4px;cursor:pointer;transition:background .2s,padding .3s}
+.toc button::before{content:counter(t,upper-roman);font-weight:500;color:var(--yellow);font-size:18px}
+.toc button b{font-weight:500;font-size:clamp(17px,1.3vw,19px);display:block}
+.toc button span{font-size:14px;color:var(--muted);display:block;margin-top:4px}
+.toc button em{font-style:normal;font-size:13px;color:var(--muted)}
+.toc button:hover,.toc button[aria-current=true]{background:rgba(255,255,255,.5);padding-left:12px}
+.toc button[aria-current=true]::before{color:var(--ink)}
+.book{position:sticky;top:90px;min-width:0;width:100%;max-width:min(560px,calc((100vh - 200px) * .707));justify-self:center}
+.st-grid>div{min-width:0}
+.sheet{position:relative;background:#fff;border-radius:8px;box-shadow:0 2px 0 #e6dcc8,0 5px 0 #f5efe2,0 8px 0 #e2d7c1,0 40px 70px -30px rgba(0,0,0,.45);aspect-ratio:1240/1754;overflow:hidden;cursor:zoom-in}
+.sheet img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.sheet img.out{opacity:0;transform:translateX(-30px) rotate(-1deg)}
+.sheet img.in{opacity:0;transform:translateX(30px) rotate(1deg)}
+.bookbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.bookbar .pg{font-size:15px;color:var(--muted)}
+.bookbar .nav{display:flex;gap:8px}
+.bookbar .nav button{width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+.bookbar .nav button:hover{transform:scale(1.06)}
+.bookbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.strip{display:flex;gap:6px;margin-top:16px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.strip button{flex:1;min-width:10px;height:6px;border-radius:6px;border:0;background:rgba(27,34,51,.15);cursor:pointer;padding:0}
+.strip button[aria-current=true]{background:var(--yellow)}
+.st-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.st-facts span{font-size:13px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.6)}
+.zoom{position:fixed;inset:0;z-index:200;background:rgba(10,14,40,.9);display:none;overflow:auto;cursor:zoom-out}
+.zoom.on{display:block}
+.zoom img{display:block;width:min(1100px,100%);margin:30px auto;background:#fff}
+@media (max-width:860px){
+  .faqlist{grid-template-columns:1fr}
+  .qa summary{padding:17px 16px;gap:12px}
+  .qa .ans{padding:0 16px 18px 58px}
+  .chips{overflow-x:auto;flex-wrap:nowrap;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}
+  .chips button{flex:none}
+  .st-grid{grid-template-columns:1fr}
+  .book{position:static;order:-1}
+  .toc button{grid-template-columns:34px 1fr auto;padding:14px 2px}
+}
+
+
+/* ---------- архів (новини й документи всередині сайту) ---------- */
+html.r-lock,html.r-lock body{overflow:hidden}
+#reader{position:fixed;inset:0;z-index:150;pointer-events:none}
+#reader .r-back{position:absolute;inset:0;background:rgba(10,14,40,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity .35s}
+#reader .r-panel{position:absolute;top:0;right:0;bottom:0;width:min(860px,100%);background:var(--cream);box-shadow:-30px 0 80px -30px rgba(0,0,0,.5);
+  transform:translateX(102%);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+#reader.on{pointer-events:auto}#reader.on .r-back{opacity:1}#reader.on .r-panel{transform:none}
+.r-top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1.5px solid var(--line);background:rgba(246,240,228,.95)}
+.r-crumb{flex:1;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-btn{width:42px;height:42px;border-radius:50%;border:0;background:#fff;cursor:pointer;display:grid;place-items:center;flex:none;box-shadow:0 4px 12px -6px rgba(0,0,0,.3)}
+.r-btn svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.r-body{flex:1;overflow-y:auto;padding:28px clamp(18px,4vw,48px) 60px;overscroll-behavior:contain}
+.r-h{font-size:clamp(26px,3vw,40px);margin:.1em 0 .5em}
+.r-search{position:relative;display:block;margin-bottom:16px}
+.r-search input{width:100%;font:inherit;font-size:16px;padding:14px 16px 14px 46px;border-radius:999px;border:1.5px solid var(--line);background:#fff;outline:none}
+.r-search input:focus{border-color:var(--yellow);box-shadow:0 0 0 4px rgba(242,179,61,.25)}
+.r-search svg{position:absolute;left:17px;top:50%;width:18px;height:18px;margin-top:-9px;fill:none;stroke:var(--muted);stroke-width:2}
+.r-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
+.r-tabs button{border:1.5px solid var(--line);background:none;border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer}
+.r-tabs button i{font-style:normal;opacity:.55;font-size:12px;margin-left:2px}
+.r-tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.r-list{display:grid;gap:10px}
+.r-item{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;padding:12px;border-radius:18px;background:#fff;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.r-item:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(0,0,0,.4)}
+.r-item img,.r-ph{width:96px;height:72px;border-radius:12px;object-fit:cover;background:#efe6d3}
+.r-ph{display:grid;place-items:center;font-weight:700;color:var(--yellow);font-size:18px}
+.r-item small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.r-item b{display:block;font-weight:500;font-size:16px;line-height:1.3;margin:2px 0 4px}
+.r-item em{font-style:normal;font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.r-empty{color:var(--muted);padding:30px 0}
+.r-art>small{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.r-html{font-size:17px;line-height:1.65;overflow-wrap:anywhere}
+.r-html p{margin:0 0 .9em}
+.r-html h2,.r-html h3,.r-html h4{font-weight:500;margin:1.2em 0 .5em;line-height:1.25}
+.r-html ul,.r-html ol{padding-left:22px;margin:0 0 1em}
+.r-html img{border-radius:14px;margin:14px 0;cursor:zoom-in;height:auto}
+.r-html iframe{width:100%;max-width:520px;border:0;border-radius:14px;background:#fff;display:block;margin:14px 0}
+.r-html iframe.fb{min-height:640px}
+.r-html iframe.yt{aspect-ratio:16/9;max-width:100%;height:auto}
+.r-html table{border-collapse:collapse;width:100%;font-size:14px;margin:14px 0;display:block;overflow-x:auto}
+.r-html td,.r-html th{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.r-html a{color:var(--blue)}
+.r-html a.r-file{display:inline-flex;align-items:center;gap:10px;margin:4px 0;padding:10px 14px;border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 6px 16px -10px rgba(0,0,0,.35)}
+.r-html a.r-file i{font-style:normal;font-size:11px;font-weight:700;background:var(--yellow);border-radius:6px;padding:3px 6px}
+.r-html a.r-fb{display:flex;align-items:center;gap:16px;max-width:560px;margin:14px 0;padding:18px;border-radius:18px;background:#fff;text-decoration:none;color:var(--ink);box-shadow:0 14px 30px -20px rgba(0,0,0,.4)}
+.r-fb i{flex:none;width:48px;height:48px;border-radius:12px;background:#1877f2;color:#fff;font-style:normal;font-weight:700;font-size:28px;display:grid;place-items:center;font-family:Arial,sans-serif}
+.r-fb b{display:block;font-weight:500}.r-fb em{display:block;font-style:normal;font-size:14px;color:var(--muted);line-height:1.4}
+.r-fb u{text-decoration:none;flex:none;font-size:14px;font-weight:500;background:var(--yellow);padding:8px 14px;border-radius:999px}
+.r-pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px;border-top:1.5px solid var(--line);padding-top:20px}
+.r-pn a{text-decoration:none;font-size:15px;padding:12px;border-radius:14px;background:#fff}
+.r-pn a small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}
+.r-pn a.nx{text-align:right}
+.r-zoom{position:absolute;inset:0;background:rgba(10,14,40,.92);display:none;place-items:center;cursor:zoom-out;padding:20px}
+.r-zoom.on{display:grid}.r-zoom img{max-width:100%;max-height:100%;border-radius:8px}
+.allnews{display:flex;justify-content:center;margin-top:30px}
+@media (max-width:860px){.r-item{grid-template-columns:76px 1fr;gap:12px}.r-item img,.r-ph{width:76px;height:60px}.r-pn{grid-template-columns:1fr}.r-pn a.nx{text-align:left}}
+
+/* ---------- 4. уроки ---------- */
+.levels{display:grid;margin-top:30px}
+.level{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:18px 0;border-bottom:1.5px solid var(--line);align-items:baseline}
+.level b{font-weight:500;font-size:clamp(26px,2.4vw,34px);letter-spacing:-.02em}
+.nmt{background:var(--paper);border-radius:26px;padding:clamp(22px,3vw,38px);box-shadow:0 30px 60px -36px rgba(0,0,0,.35)}
+.nmt .big{font-size:clamp(54px,6.4vw,90px);font-weight:500;letter-spacing:-.035em;line-height:1;margin:14px 0 4px}
+.bars{display:grid;gap:10px;margin-top:22px}
+.barrow{display:grid;grid-template-columns:130px 1fr 44px;gap:12px;align-items:center;font-size:14px}
+.barrow .track{height:10px;border-radius:10px;background:#efe7d6;overflow:hidden}
+.barrow .track i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--yellow),#f08a3c);width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.barrow b{font-weight:500;text-align:right}
+.src{font-size:12px;color:var(--muted);margin-top:16px}
+
+/* ---------- 5. дошка оголошень ---------- */
+.cork{position:relative;margin-top:40px;padding:clamp(24px,4vw,50px);border-radius:26px;
+  background:#c8955d radial-gradient(rgba(0,0,0,.08) 1px,transparent 1.5px) 0 0/9px 9px;
+  box-shadow:inset 0 0 0 12px #8a5a2e,inset 0 0 0 14px #6e4521,0 40px 80px -40px rgba(0,0,0,.5);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.5vw,34px)}
+.note{position:relative;background:var(--paper);color:var(--ink);padding:26px 22px 20px;border-radius:4px;text-decoration:none;
+  box-shadow:0 14px 24px -12px rgba(0,0,0,.45);transform:rotate(var(--r,0deg));transition:transform .3s,box-shadow .3s}
+.note:hover{transform:rotate(0) translateY(-6px) scale(1.03);box-shadow:0 24px 34px -14px rgba(0,0,0,.5);z-index:2}
+.note::before{content:"";position:absolute;top:-8px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7a,#d63a2a);box-shadow:0 3px 4px rgba(0,0,0,.35)}
+.note.y{background:#fff4a8}.note.b{background:#dcecff}.note.g{background:#dff3d8}
+.note .tag{font-family:Caveat,cursive;font-size:22px;font-weight:700;color:#d63a2a;line-height:1}
+.note h3{font-size:18px;margin:6px 0 8px}
+.note p{font-size:14px;color:rgba(27,34,51,.75)}
+.note .more{display:inline-block;margin-top:10px;font-size:13px;font-weight:500;border-bottom:1px solid}
+#plane{position:absolute;top:60px;left:-80px;width:60px;pointer-events:none;opacity:0}
+#plane.go{animation:plane 5s ease-in-out forwards}
+@keyframes plane{0%{opacity:1;transform:translate(0,0) rotate(8deg)}40%{transform:translate(45vw,-40px) rotate(-6deg)}100%{opacity:1;transform:translate(110vw,60px) rotate(10deg)}}
+
+/* ---------- 6. вступ ---------- */
+.steps{counter-reset:s;display:grid;margin-top:30px}
+.step{counter-increment:s;display:grid;grid-template-columns:54px 1fr;gap:18px;padding:20px 0;border-bottom:1.5px solid var(--line)}
+.step::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--yellow);font-weight:500;font-size:18px}
+.step h3{margin-bottom:4px}
+.photo{border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+
+/* ---------- 7. гуртки ---------- */
+.board{margin-top:40px;background:var(--board);color:var(--chalk);border-radius:20px;padding:clamp(22px,3.5vw,46px);
+  box-shadow:inset 0 0 0 10px #6b4a2b,inset 0 0 0 12px #4f351d,inset 0 0 80px rgba(0,0,0,.45),0 40px 80px -40px rgba(0,0,0,.55);
+  background-image:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.06),transparent 60%),radial-gradient(ellipse at 80% 90%,rgba(255,255,255,.04),transparent 50%)}
+.board .controls{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center;margin-bottom:26px}
+.days{display:flex;gap:6px;flex-wrap:wrap}
+.days button{font-family:Caveat,cursive;font-size:24px;font-weight:700;color:var(--chalk);background:none;border:0;padding:2px 12px;border-radius:10px;cursor:pointer;opacity:.6;position:relative}
+.days button[aria-pressed=true]{opacity:1}
+.days button[aria-pressed=true]::after{content:"";position:absolute;inset:-2px -4px;border:2px solid var(--chalk);border-radius:50% 45% 55% 48%;opacity:.8}
+.grade{display:flex;align-items:center;gap:14px;font-family:Caveat,cursive;font-size:24px;font-weight:700}
+.grade input{accent-color:var(--yellow2);width:170px}
+.grade output{min-width:4.5em}
+.clubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 30px;min-height:180px}
+.club{padding:12px 0;border-bottom:1.5px dashed rgba(244,241,230,.25);animation:chalkin .5s ease both}
+@keyframes chalkin{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:none}}
+.club h3{font-family:Caveat,cursive;font-size:28px;font-weight:700;line-height:1.05}
+.club p{font-size:14px;opacity:.75}
+.club .when{font-size:15px;opacity:1;color:var(--yellow2)}
+.empty{font-family:Caveat,cursive;font-size:28px;opacity:.75;padding:20px 0}
+.note-small{font-size:13px;opacity:.6;margin-top:18px}
+
+/* ---------- 8. сцена ---------- */
+.stage-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,80px);align-items:center;margin-top:30px}
+.stack{position:relative;height:clamp(320px,36vw,480px);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.polaroid{position:absolute;inset:0;margin:auto;width:min(86%,440px);height:fit-content;background:#fff;padding:12px 12px 52px;
+  box-shadow:0 22px 40px -18px rgba(0,0,0,.5);transform:rotate(var(--r)) translate(var(--x),var(--y));transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.polaroid img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.polaroid figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:Caveat,cursive;font-size:24px;font-weight:700;color:#2b2b2b}
+.polaroid.out{transform:rotate(18deg) translate(60%,-10%);opacity:0}
+.stack-hint{font-size:13px;margin-top:14px;text-align:center;opacity:.7}
+.awards{display:grid;margin-top:20px}
+.award{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:14px 0;border-bottom:1.5px solid var(--line)}
+.award b{font-weight:500}
+.award span{font-size:15px}
+.troupe{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);margin-top:70px}
+.troupe h3{margin:12px 0 6px}
+.troupe img{border-radius:18px;aspect-ratio:3/2;object-fit:cover;width:100%}
+
+/* ---------- 9. ім'я ---------- */
+#name .quote{font-size:clamp(24px,2.6vw,38px);line-height:1.3;max-width:24em;font-weight:300}
+.life{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;position:relative}
+.life::before{content:"";position:absolute;left:0;right:0;top:12px;height:1.5px;background:currentColor;opacity:.3}
+.life div{position:relative;padding-top:38px}
+.life div::before{content:"";position:absolute;top:5px;left:0;width:15px;height:15px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 5px rgba(242,179,61,.25)}
+.life b{display:block;font-weight:500;font-size:22px}
+.life span{font-size:15px;opacity:.8}
+
+/* ---------- 10. контакти ---------- */
+.contacts{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,5vw,70px);align-items:start}
+.cinfo{display:grid;gap:22px;margin-top:10px}
+.cinfo div{border-top:1.5px solid rgba(245,243,238,.2);padding-top:12px}
+.cinfo small{display:block;font-size:13px;opacity:.65}
+.cinfo a,.cinfo p{font-size:clamp(18px,1.5vw,22px);text-decoration:none}
+.map{border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:#222;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.map iframe{width:100%;height:100%;border:0}
+.docs{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.docs a{padding:9px 16px;border:1.5px solid rgba(245,243,238,.35);border-radius:999px;text-decoration:none;font-size:14px;transition:background .2s}
+.docs a:hover{background:rgba(245,243,238,.12)}
+footer{padding:22px var(--pad) 30px;font-size:13px;background:#0b0f2a;color:rgba(245,243,238,.6);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* ---------- телефон ---------- */
+@media (max-width:860px){
+  #nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:8px var(--pad) 18px;background:rgba(246,240,228,.97);color:var(--ink)}
+  #nav.open{display:flex}
+  #nav a{padding:12px 0;font-size:18px;border-bottom:1px solid var(--line)}
+  #menuBtn{display:block}
+  .split,.stage-grid,.contacts,.troupe{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .cork{grid-template-columns:1fr;box-shadow:inset 0 0 0 8px #8a5a2e,inset 0 0 0 10px #6e4521,0 30px 60px -30px rgba(0,0,0,.5)}
+  .life{grid-template-columns:1fr 1fr;row-gap:34px}
+  .life::before{display:none}
+  .level{grid-template-columns:84px 1fr}
+  .barrow{grid-template-columns:104px 1fr 38px}
+  #hero .text{bottom:118px}
+  #hero h1{font-size:36px}
+  #hero p{display:none}
+  #hero .kicker{font-size:11px;margin-bottom:12px}
+  #hero .cta{margin-top:20px}
+  #hero .btn{padding:13px 18px;font-size:15px}
+  #hero .hs{display:none!important}
+  #hero .shade{background:linear-gradient(0deg,rgba(10,14,40,.85) 0%,rgba(10,14,40,.35) 55%,rgba(10,14,40,.1) 100%)}
+  #bell{left:var(--pad);right:var(--pad);bottom:24px;max-width:none}
+  .drag{top:22%}
+  .hs span{display:none}
+  .viewer{height:78svh;min-height:480px;border-radius:22px}
+  .room{left:12px;top:12px;right:68px;max-width:none;padding:12px 14px}
+  .room p{font-size:14px}
+  .ctrls{right:10px;top:12px}
+  .arrow{width:46px;height:46px;margin-top:-23px}.arrow.prev{left:10px}.arrow.next{right:10px}
+  .route{padding:40px 16px 16px}
+}
+
+.mbar{display:none}
+@media (max-width:860px){
+  body{font-size:16px}
+  section{padding:76px 20px}
+  h2{font-size:34px}
+  .lead{font-size:17px}
+  .time{font-size:24px}
+  .modelhead{grid-template-columns:1fr;gap:6px}
+  .model{height:64svh;min-height:400px;border-radius:22px;margin:0 -8px}
+  .model canvas{touch-action:pan-y}
+  .model.active canvas{touch-action:none}
+  .mhint{display:none}
+  .mtouch{display:block;position:absolute;left:14px;top:14px;z-index:5;border:0;border-radius:999px;padding:12px 22px;background:var(--ink);color:#fff;font-size:15px;font-weight:500;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+  .model.active .mtouch{background:var(--yellow);color:var(--ink)}
+  .mlabel span{font-size:12px;padding:5px 10px}
+  .values{grid-template-columns:1fr}
+  .vlist li{font-size:30px;padding:9px 0}
+  .hand{min-height:300px}
+  .hand .yes{font-size:150px;left:22%;top:22%}
+  .stat b{font-size:48px}
+  .stats{margin-top:30px;gap:20px}
+  .cork{padding:26px 18px;gap:22px}
+  .board{padding:22px 16px}
+  .days button{font-size:22px;padding:2px 8px}
+  .grade input{width:130px}
+  .clubs{grid-template-columns:1fr}
+  .stack{height:300px}
+  .troupe{margin-top:44px}
+  .award{grid-template-columns:64px 1fr}
+  .life b{font-size:19px}
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;gap:8px;padding:6px;border-radius:999px;
+    background:rgba(17,22,58,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 30px -12px rgba(0,0,0,.55);
+    transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .mbar.on{transform:none}
+  .mbar a{flex:1;text-align:center;padding:12px 10px;border-radius:999px;color:#fff;text-decoration:none;font-size:15px;font-weight:500}
+  .mbar a.y{background:var(--yellow);color:var(--ink)}
+  footer{padding-bottom:96px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <a class="logo" href="#hero" aria-label="Ліцей № 279, на початок"><svg class="mark" viewBox="0 0 44 44" aria-hidden="true">
+    <circle cx="22" cy="22" r="20.5" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".55"/>
+    <path d="M10 31V17l12-6 12 6v14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M14 20h3M20.5 20h3M27 20h3M14 25h3M20.5 25h3M27 25h3" stroke="#f2b33d" stroke-width="2.2"/>
+    <path d="M19.5 31v-3.2a2.5 2.5 0 0 1 5 0V31" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M7 31h30" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Ліцей № 279<small>імені Петра Григоренка</small></span></a>
+  <button id="menuBtn" aria-expanded="false" aria-controls="nav">Меню</button>
+  <nav id="nav">
+    <a href="#model">3D-модель</a>
+    <a href="#walk">Прогулянка 360°</a>
+    <a href="#news">Новини</a>
+    <a href="#admission">Вступ</a>
+    <a href="#clubs">Гуртки</a>
+    <a href="#faq">Питання</a>
+    <a href="#contacts">Контакти</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- 1. ПОДВІР'Я 360° -->
+<section id="hero" data-theme="dark">
+  <canvas id="heroCanvas" aria-label="Панорама шкільного подвір'я 360 градусів. Потягніть, щоб роззирнутися."></canvas>
+  <div class="shade"></div>
+  <div id="loader"><span><i></i>Відчиняємо ворота…</span></div>
+  <div class="drag" aria-hidden="true">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 26V11a3 3 0 0 1 6 0v12m0-2v-3a3 3 0 0 1 6 0v5m0-2a3 3 0 0 1 6 0v4m0-1a3 3 0 0 1 6 0v8c0 7-5 12-12 12h-3c-5 0-8-3-11-7l-6-8a3 3 0 0 1 5-4l3 3"/></svg>
+    потягніть, щоб роззирнутися
+  </div>
+  <div class="text">
+    <div class="kicker intro"><i></i>Київ · Жуляни · вул. Сергія Колоса, 50</div>
+    <h1 class="intro">Ліцей № 279<br><em>імені Петра Григоренка</em></h1>
+    <p class="intro">Ви стоїте на нашому подвір'ї. Роззирніться, а потім зайдіть усередину — покажемо класи, спортзал, їдальню й укриття.</p>
+    <div class="cta intro">
+      <a class="btn" href="#walk">Зайти всередину →</a>
+      <a class="btn ghost" href="#admission">Записати дитину</a>
+    </div>
+  </div>
+  <div id="bell" aria-live="polite">
+    <div class="ico"><svg viewBox="0 0 24 24" fill="#1b2233"><path d="M12 2a1.5 1.5 0 0 1 1.5 1.5v.6A6 6 0 0 1 18 10v4.5l2 2.5H4l2-2.5V10a6 6 0 0 1 4.5-5.9v-.6A1.5 1.5 0 0 1 12 2zm-2.5 17h5a2.5 2.5 0 0 1-5 0z"/></svg></div>
+    <div><div id="bellText">Рахуємо дзвоники…</div><div class="bar"><i id="bellBar"></i></div></div>
+  </div>
+</section>
+
+
+<!-- 1б. 3D-МОДЕЛЬ -->
+<section id="model">
+  <div class="wrap">
+    <div class="modelhead">
+      <div>
+        <span class="time reveal">7:50 · вигляд згори</span>
+        <h2 class="reveal">Уся школа на долоні</h2>
+      </div>
+      <p class="lead reveal">Покрутіть модель ліцею: корпуси, подвір'я, футбольне поле й майданчики. Натисніть на мітку — і зазирніть туди в 360°.</p>
+    </div>
+    <div class="model reveal" id="modelWrap">
+      <div class="mctrls"><button id="mIn" aria-label="Ближче"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="mOut" aria-label="Далі"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
+      <button class="mtouch" id="mTouch">Покрутити модель</button>
+      <div class="mhint">тягніть, щоб крутити</div>
+    </div>
+    <p class="walknote" style="opacity:.55">Модель зроблена за планом з OpenStreetMap і фото ліцею. Пропорції приблизні.</p>
+  </div>
+</section>
+
+<!-- 2. ЗНАЙОМСТВО -->
+<section id="about">
+  <div class="wrap">
+    <span class="time reveal">8:10 · поки не продзвенів дзвоник</span>
+    <h2 class="reveal">Велика школа, де знають кожного</h2>
+    <p class="lead reveal">Ліцей у мікрорайоні Жуляни: діти вчаться тут з першого класу і до випуску. А після уроків — гуртки, театр, танці й спорт.</p>
+    <div class="stats">
+      <div class="stat reveal"><b data-count="811">0</b><span>учнів</span></div>
+      <div class="stat reveal"><b data-count="27">0</b><span>класів</span></div>
+      <div class="stat reveal"><b data-count="52">0</b><span>вчителі</span></div>
+      <div class="stat reveal"><b data-count="3">0</b><span>спортзали</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ПРОГУЛЯНКА 360° -->
+<section id="walk" class="dark" data-theme="dark">
+  <div class="wrap">
+    <div class="walkhead">
+      <div>
+        <span class="time reveal">8:20 · заходимо</span>
+        <h2 class="reveal">Прогуляйтеся ліцеєм</h2>
+        <p class="lead reveal">Тягніть картинку, щоб роззирнутися. Стрілки й точки внизу ведуть з кімнати в кімнату.</p>
+      </div>
+    </div>
+    <div class="viewer reveal" id="viewer">
+      <canvas id="walkCanvas" aria-label="Панорама приміщень ліцею 360 градусів"></canvas>
+      <div class="room" id="room"><small id="roomNum">1 / 9</small><h3 id="roomName">Вхід</h3><p id="roomText"></p></div>
+      <div class="ctrls">
+        <button id="fullBtn" title="На весь екран" aria-label="На весь екран"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <button id="zinBtn" title="Ближче" aria-label="Ближче"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button id="zoutBtn" title="Далі" aria-label="Далі"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button id="gyroBtn" title="Рухайте телефоном" aria-label="Керувати нахилом телефону"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 9c-1 2-1 4 0 6M21 9c1 2 1 4 0 6"/></svg></button>
+      </div>
+      <button class="arrow prev" id="prevBtn" aria-label="Попередня кімната"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="arrow next" id="nextBtn" aria-label="Наступна кімната"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="route" role="navigation" aria-label="Маршрут прогулянки"><ol id="route"><span class="fill" id="routeFill"></span></ol></div>
+    </div>
+    <p class="walknote">Панорами з віртуального туру ліцею (vr-photo.com.ua).</p>
+  </div>
+</section>
+
+<!-- 4. УРОКИ -->
+<section id="lessons">
+  <div class="wrap split">
+    <div>
+      <span class="time reveal">9:30 · другий урок</span>
+      <h2 class="reveal">Три щаблі навчання</h2>
+      <p class="lead reveal">Від букваря до НМТ — в одних стінах. Навчання українською мовою.</p>
+      <div class="levels">
+        <div class="level reveal"><b>1–4</b><div><h3>Початкова школа</h3><p class="muted">Нова українська школа: вчимося через гру, проєкти й спілкування.</p></div></div>
+        <div class="level reveal"><b>5–9</b><div><h3>Гімназія</h3><p class="muted">Базові предмети, перші олімпіади, проєкти учнів.</p></div></div>
+        <div class="level reveal"><b>10–11</b><div><h3>Ліцей</h3><p class="muted">Підготовка до НМТ і до вступу в університет.</p></div></div>
+      </div>
+    </div>
+    <div class="nmt reveal">
+      <h3>Як наші випускники склали НМТ</h3>
+      <p class="muted" style="font-size:14px">Середній бал, 2026 рік</p>
+      <div class="big"><span data-count="144" data-dec="38">0</span></div>
+      <p class="muted" style="font-size:14px">30-те місце в рейтингу шкіл Києва</p>
+      <div class="bars">
+        <div class="barrow"><span>Фізика</span><div class="track"><i data-w="160"></i></div><b>160</b></div>
+        <div class="barrow"><span>Біологія</span><div class="track"><i data-w="150.7"></i></div><b>151</b></div>
+        <div class="barrow"><span>Географія</span><div class="track"><i data-w="147.5"></i></div><b>148</b></div>
+        <div class="barrow"><span>Хімія</span><div class="track"><i data-w="147"></i></div><b>147</b></div>
+        <div class="barrow"><span>Укр. мова</span><div class="track"><i data-w="146.5"></i></div><b>146</b></div>
+        <div class="barrow"><span>Англійська</span><div class="track"><i data-w="144.8"></i></div><b>145</b></div>
+        <div class="barrow"><span>Історія України</span><div class="track"><i data-w="144.8"></i></div><b>145</b></div>
+        <div class="barrow"><span>Математика</span><div class="track"><i data-w="138.5"></i></div><b>138</b></div>
+      </div>
+      <p class="src">За даними рейтингу шкіл education.ua (оновлено 31.03.2026)</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ЦІННОСТІ -->
+<section id="values">
+  <div class="wrap">
+    <span class="time reveal">10:15 · класна година</span>
+    <h2 class="reveal">Що для нас головне</h2>
+    <div class="values" id="valuesBox">
+      <ol class="vlist">
+        <li style="transition-delay:.0s">Команда</li>
+        <li style="transition-delay:.08s">Обрії</li>
+        <li style="transition-delay:.16s">Розвиток</li>
+        <li style="transition-delay:.24s">Успіх</li>
+        <li style="transition-delay:.32s">Підтримка</li>
+        <li style="transition-delay:.4s">Цікавість</li>
+        <li style="transition-delay:.48s">Ідеї</li>
+        <li style="transition-delay:.56s">Якість</li>
+      </ol>
+      <div class="hand" aria-label="Напис від руки: Це все про нас? Да!">
+        <div class="q">Це все про нас?</div>
+        <div class="yes">Да!</div>
+        <svg viewBox="0 0 500 420" preserveAspectRatio="none" aria-hidden="true">
+          <path class="draw d1" style="--len:420" stroke="#1d3fa3" stroke-width="3" d="M118 92 C70 120 40 170 30 240 M30 240 l-14 -26 M30 240 l22 -18"/>
+          <path class="draw d2" style="--len:900" stroke="#d63a2a" stroke-width="4" d="M150 150 C110 160 92 250 130 300 C190 370 380 360 430 290 C470 230 440 150 370 135 C300 118 210 128 168 150"/>
+          <path class="draw d3" style="--len:420" stroke="#d63a2a" stroke-width="4" d="M150 345 C240 335 330 340 420 330 M180 362 C260 355 330 358 400 352"/>
+        </svg>
+        <div class="sign">— учні та вчителі ліцею</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. НОВИНИ -->
+<section id="news">
+  <svg id="plane" viewBox="0 0 64 40"><path d="M2 20 L62 2 L40 38 L30 24 Z" fill="#fff" stroke="#1b2233" stroke-width="1.5" stroke-linejoin="round"/><path d="M62 2 L30 24 L26 34 Z" fill="#e8eef8" stroke="#1b2233" stroke-width="1.5" stroke-linejoin="round"/></svg>
+  <div class="wrap">
+    <span class="time reveal">11:15 · велика перерва</span>
+    <h2 class="reveal">Дошка оголошень</h2>
+    <p class="lead reveal">Усе свіже — тут. Натисніть на записку, щоб прочитати повністю.</p>
+    <div class="cork reveal">
+      <a class="note y" style="--r:-2deg" href="#a/303">
+        <span class="tag">Важливо!</span><h3>Набір учнів на 2026–2027 навчальний рік</h3><p>Оголошено набір до 1-го класу. Записатися можна онлайн за QR-кодом.</p><span class="more">Детальніше</span></a>
+      <a class="note" style="--r:1.5deg" href="#a/306">
+        <span class="tag">Батькам</span><h3>Збори для батьків першокласників</h3><p>25 серпня о 18:00 в актовій залі. Чекаємо на знайомство!</p><span class="more">Детальніше</span></a>
+      <a class="note b" style="--r:-1deg" href="#a/302">
+        <span class="tag">Списки</span><h3>Список учнів 1-го класу</h3><p>Перевірте, чи є ваша дитина у списку на 2026–2027 н. р.</p><span class="more">Детальніше</span></a>
+      <a class="note g" style="--r:2deg" href="#a/291">
+        <span class="tag">Подія</span><h3>«Школа має талант»</h3><p>Нагородили переможців олімпіад, а учасники показали свої номери.</p><span class="more">Детальніше</span></a>
+      <a class="note y" style="--r:-1.5deg" href="#a/293">
+        <span class="tag">Разом</span><h3>Допомагаємо в лікуванні військових</h3><p>Учні, батьки й вчителі збирають допомогу для наших захисників.</p><span class="more">Детальніше</span></a>
+      <a class="note" style="--r:1deg" href="#a/292">
+        <span class="tag">Свято</span><h3>9 березня — День Кобзаря</h3><p>Читали Шевченка, згадували його життя і слова.</p><span class="more">Детальніше</span></a>
+    </div>
+    <div class="allnews reveal"><a class="btn dark-btn" href="#s/novyny">Усі новини й оголошення →</a></div>
+  </div>
+</section>
+
+<!-- 6. ВСТУП -->
+<section id="admission">
+  <div class="wrap split">
+    <div>
+      <span class="time reveal">13:00 · для батьків</span>
+      <h2 class="reveal">Як записати дитину до 1 класу</h2>
+      <div class="steps">
+        <div class="step reveal"><div><h3>Подайте заявку онлайн</h3><p class="muted">Відскануйте QR-код і заповніть форму запису до 1 класу.</p></div></div>
+        <div class="step reveal"><div><h3>Перевірте список</h3><p class="muted">Списки зарахованих ми публікуємо на дошці оголошень.</p></div></div>
+        <div class="step reveal"><div><h3>Прийдіть на збори</h3><p class="muted">Наприкінці серпня знайомимося з батьками в актовій залі.</p></div></div>
+        <div class="step reveal"><div><h3>1 вересня — перший дзвоник!</h3><p class="muted">Святкова лінійка на шкільному подвір'ї.</p></div></div>
+      </div>
+      <div class="cta reveal" style="margin-top:28px">
+        <a class="btn dark-btn" href="#a/301">QR-код для запису →</a>
+        <a class="btn" href="tel:+380442506475">Подзвонити</a>
+      </div>
+    </div>
+    <figure class="photo reveal"><img src="img/first-graders.jpg" alt="Першокласники з квітами на святі 1 вересня" loading="lazy"></figure>
+  </div>
+</section>
+
+<!-- 7. ГУРТКИ -->
+<section id="clubs">
+  <div class="wrap">
+    <span class="time reveal">15:00 · уроки закінчились</span>
+    <h2 class="reveal">Куди піти після уроків?</h2>
+    <p class="lead reveal">Оберіть день і клас дитини — на дошці з'являться гуртки, які підходять.</p>
+    <div class="board reveal">
+      <div class="controls">
+        <div class="days" id="days" role="group" aria-label="День тижня"></div>
+        <label class="grade">клас <input type="range" id="grade" min="1" max="11" value="5"><output id="gradeOut">5 клас</output></label>
+      </div>
+      <div class="clubs" id="clubList"></div>
+      <p class="note-small">Розклад за минулий навчальний рік. Точний час уточнюйте у керівників гуртків.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. СЦЕНА -->
+<section id="stage">
+  <div class="wrap">
+    <span class="time reveal">17:00 · в актовій залі світло</span>
+    <h2 class="reveal">Свята, сцена і нагороди</h2>
+    <div class="stage-grid">
+      <div class="reveal">
+        <div class="stack" id="stack" role="button" tabindex="0" aria-label="Наступне фото"></div>
+        <p class="stack-hint">натисніть на фото, щоб гортати</p>
+      </div>
+      <div>
+        <h3 class="reveal">Хореографічний колектив «Адажіо»</h3>
+        <p class="muted reveal">Танцюють з 2007 року. Керівник — Інна Олександрівна Кравченко.</p>
+        <div class="awards">
+          <div class="award reveal"><b>2020</b><span>Гран-прі, «Ірландія денс», Зіркафест, Київ</span></div>
+          <div class="award reveal"><b>2019</b><span>Гран-прі, «По той бік дверей», Чубинський fest</span></div>
+          <div class="award reveal"><b>2019</b><span>1 місце, «Талановиті діти України»</span></div>
+          <div class="award reveal"><b>2018</b><span>Гран-прі, танець «Чиста вода»</span></div>
+        </div>
+        <p class="reveal" style="margin-top:18px;font-size:15px"><a href="https://www.instagram.com/adagio.kiev/" target="_blank" rel="noopener">Instagram «Адажіо» →</a></p>
+      </div>
+    </div>
+    <div class="troupe">
+      <div class="reveal"><img src="img/theatre1.jpg" alt="Вистава театральної студії Первоцвіт" loading="lazy"><h3>Театральна студія «Первоцвіт»</h3>
+        <p class="muted">Ставимо вистави з 2007 року: «Попелюшка», «Снігова королева», «Фея рожевих снів». Керівник — Олена Валентинівна Гаджилова.</p></div>
+      <div class="reveal"><img src="img/pano-stage.jpg" alt="Учні на сцені під час нагородження" loading="lazy" style="object-position:40% 50%"><h3>Гордість школи</h3>
+        <p class="muted">Щороку нагороджуємо переможців олімпіад, конкурсів і змагань — на сцені, при всіх.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. ІМ'Я -->
+<section id="name" class="dark" data-theme="dark">
+  <div class="wrap">
+    <span class="time reveal">18:40 · сутеніє</span>
+    <h2 class="reveal">Чиє ім'я носить ліцей</h2>
+    <p class="quote reveal">Петро Григоренко — генерал, який не побоявся сказати правду. Він захищав права людей, коли за це садили до в'язниць і психлікарень.</p>
+    <div class="life">
+      <div class="reveal"><b>1907</b><span>Народився в селі Борисівка на Запоріжжі</span></div>
+      <div class="reveal"><b>1961</b><span>Відкрито виступив проти влади — і втратив усе</span></div>
+      <div class="reveal"><b>1976</b><span>Один із засновників Української Гельсінської групи</span></div>
+      <div class="reveal"><b>1987</b><span>Помер у Нью-Йорку, далеко від дому</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ПИТАННЯ Й ВІДПОВІДІ -->
+<section id="faq">
+  <div class="wrap">
+    <span class="time reveal">19:30 · батьківські збори</span>
+    <h2 class="reveal">Питання, які нам ставлять найчастіше</h2>
+    <div class="faqtop reveal">
+      <label class="fsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="fq" type="search" placeholder="Наприклад: документи, перевестися, довідка" aria-label="Пошук по питаннях"></label>
+      <div class="chips" id="fchips" role="group" aria-label="Тема"></div>
+    </div>
+    <div class="faqlist" id="flist"></div>
+    <div class="faqempty" id="fempty">Такого питання поки немає — подзвоніть нам: (044) 250-64-75 ✎</div>
+    <p class="faqnote">Відповіді короткі й загальні. Точні строки та документи для вашого випадку уточнюйте в канцелярії ліцею: (044) 250-64-75.</p>
+  </div>
+</section>
+
+<!-- СТАТУТ -->
+<section id="statut">
+  <div class="wrap">
+    <span class="time reveal">19:50 · для тих, хто любить точність</span>
+    <h2 class="reveal">Статут ліцею</h2>
+    <p class="lead reveal">Головний документ школи: хто нею керує, які права й обов'язки мають учні, вчителі та батьки. Нова редакція, затверджена Солом'янською РДА 14.11.2024 № 767.</p>
+    <div class="st-grid">
+      <div>
+        <ol class="toc" id="toc"></ol>
+        <div class="st-facts reveal"><span>18 сторінок</span><span>Нова редакція 2024</span><span>Код ЄДРПОУ 22880237</span></div>
+        <div class="cta reveal" style="margin-top:24px"><a class="btn dark-btn" href="docs/statut279.pdf" target="_blank" rel="noopener">Відкрити PDF ↗</a></div>
+      </div>
+      <div class="book reveal">
+        <div class="sheet" id="sheet" role="button" tabindex="0" aria-label="Збільшити сторінку"><img id="stImg" src="docs/statut/p01.jpg" alt="Статут ліцею, сторінка 1" loading="lazy"></div>
+        <div class="bookbar">
+          <div class="pg" id="stPg">Сторінка 1 з 18</div>
+          <div class="nav"><button id="stPrev" aria-label="Попередня сторінка"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="stNext" aria-label="Наступна сторінка"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        </div>
+        <div class="strip" id="stStrip"></div>
+      </div>
+    </div>
+  </div>
+  <div class="zoom" id="zoom"><img id="zoomImg" alt=""></div>
+</section>
+
+<!-- 10. КОНТАКТИ -->
+<section id="contacts" class="dark" data-theme="dark">
+  <div class="wrap">
+    <span class="time reveal">20:00 · у вікнах світло</span>
+    <h2 class="reveal">Приходьте до нас</h2>
+    <div class="contacts">
+      <div class="cinfo">
+        <div class="reveal"><small>Адреса</small><p>м. Київ, мкр. Жуляни,<br>вул. Сергія Колоса, 50</p></div>
+        <div class="reveal"><small>Телефони</small><a href="tel:+380442506475">(044) 250-64-75</a><br><a href="tel:+380442606604">(044) 260-66-04</a></div>
+        <div class="reveal"><small>Повний віртуальний тур</small><a href="https://vr-photo.com.ua/panorama/tour279/index.htm" target="_blank" rel="noopener">Відкрити тур 360° →</a></div>
+      </div>
+      <div class="map reveal">
+        <iframe title="Ліцей 279 на мапі" loading="lazy" referrerpolicy="no-referrer"
+          src="https://maps.google.com/maps?q=%D0%B2%D1%83%D0%BB.%20%D0%A1%D0%B5%D1%80%D0%B3%D1%96%D1%8F%20%D0%9A%D0%BE%D0%BB%D0%BE%D1%81%D0%B0%2C%2050%2C%20%D0%9A%D0%B8%D1%97%D0%B2&z=16&output=embed"></iframe>
+      </div>
+    </div>
+    <div class="docs reveal">
+      <a href="#statut">Статут</a>
+      <a href="#a/p-osvitni-prohramy">Освітні програми</a>
+      <a href="#s/zvity">Звіти</a>
+      <a href="#s/prozoro-finansy">Прозорі фінанси</a>
+      <a href="#s/nakazy">Накази</a>
+      <a href="#s/porady-psykholoha">Психолог радить</a>
+      <a href="#s/kiberbezpeka">Кібербезпека</a>
+      <a href="#archive">Увесь архів</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<div class="mbar" id="mbar"><a href="tel:+380442506475">Подзвонити</a><a class="y" href="#admission">Записати дитину</a></div>
+<footer><span>© 2026 Ліцей № 279 імені Петра Григоренка м. Києва</span><span>Демо-версія нового сайту ліцею. Матеріали — з офіційного сайту школи та її віртуального туру.</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="pano.js"></script><script src="model.js"></script><script src="reader.js"></script>
+<script>
+const isTouch=matchMedia('(pointer:coarse)').matches;
+if(isTouch)document.documentElement.classList.add('touch');
+const bigSize=isTouch?2048:3072;
+
+/* ===== кімнати для прогулянки ===== */
+const ROOMS=[
+ {id:'entrance',short:'Вхід',name:'Вхід до початкової школи',text:'Ґанок із пандусом і поручнями — зручно і з візочком, і з самокатом.',yaw:8,pitch:-2},
+ {id:'hall',short:'Хол',name:'Хол початкової школи',text:'Світлий коридор із шафками для речей і м\'якими лавками.',yaw:110,pitch:-4},
+ {id:'class',name:'Класна кімната',text:'Клас початкової школи: нові парти, дві дошки, багато світла.',yaw:40,pitch:-8},
+ {id:'computers',name:'Комп\'ютерний клас',text:'Тут вчаться інформатики — кожен за своїм комп\'ютером.',yaw:10,pitch:-8},
+ {id:'gym',name:'Спортзал',text:'Великий світлий зал з баскетбольними кільцями. У ліцеї три спортзали.',yaw:-40,pitch:-2},
+ {id:'canteen',name:'Їдальня',text:'Простора їдальня — місця вистачає всім.',yaw:45,pitch:-6},
+ {id:'museum',short:'Музей',name:'Музей Тараса Шевченка',text:'Шкільний музей про життя і творчість Кобзаря.',yaw:95,pitch:-2},
+ {id:'shelter',name:'Укриття',text:'Під час тривоги діти спускаються сюди. Тут є парти, лавки і світло.',yaw:-70,pitch:-6},
+ {id:'yard',short:'Подвір\'я',name:'Шкільне подвір\'я',text:'Спортмайданчики з сітками, алеї й велике подвір\'я для лінійок.',yaw:60,pitch:-2},
+];
+
+/* ===== перший екран ===== */
+const hero=document.getElementById('hero');
+const heroPano=new Pano(document.getElementById('heroCanvas'),{yaw:150,pitch:-90,fov:150,autoRotate:2.2,minFov:45,maxFov:110});
+if(heroPano.failed){document.documentElement.classList.add('nogl');hero.classList.add('ready');}
+else{
+  heroPano.dist=1;
+  const hs=(yaw,pitch,label,fn)=>{const b=document.createElement('button');b.className='hs';b.innerHTML=`<i></i><span>${label}</span>`;b.onclick=fn;return{yaw,pitch,el:b};};
+  heroPano.onfirst=()=>{
+    hero.classList.add('ready');
+    heroPano.animate({dist:0,pitch:3,fov:isTouch?104:94,yaw:178},3400,t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2).then(()=>{
+      heroPano.idle=performance.now()-2000;
+      heroPano.setHotspots([
+        hs(180,10,'Головний корпус',()=>goWalk('hall')),
+        hs(214,3,'Вхід до початкової школи',()=>goWalk('entrance')),
+        hs(62,2,'Спортмайданчики',()=>goWalk('yard')),
+      ]);
+    });
+  };
+  heroPano.load('pano/yard',bigSize);
+  heroPano.c.addEventListener('pointerdown',()=>hero.classList.add('dragged'),{once:true});
+}
+
+/* ===== прогулянка ===== */
+const walk=new Pano(document.getElementById('walkCanvas'),{autoRotate:1.2,minFov:35,maxFov:110,fov:isTouch?100:92});
+let cur=-1,busy=false,started=false;
+const route=document.getElementById('route'),fill=document.getElementById('routeFill');
+ROOMS.forEach((r,i)=>{const li=document.createElement('li');li.innerHTML=`<button><i></i>${r.short||r.name}</button>`;
+  li.firstChild.onclick=()=>go(i);route.appendChild(li);});
+const roomBox=document.getElementById('room');
+async function go(i,instant){
+  if(walk.failed||busy||i===cur)return;busy=true;
+  i=(i+ROOMS.length)%ROOMS.length;const r=ROOMS[i];
+  roomBox.classList.add('swap');
+  if(cur>=0&&!instant)await walk.animate({fov:walk.fov-22,fade:1},550,t=>t*t);
+  cur=i;
+  [...route.querySelectorAll('button')].forEach((b,j)=>{b.setAttribute('aria-current',j===i);if(j===i)b.classList.add('seen');});
+  const lis=route.querySelectorAll('li');fill.style.width=(lis[i].offsetLeft)+'px';
+  lis[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+  document.getElementById('roomNum').textContent=`${i+1} / ${ROOMS.length}`;
+  document.getElementById('roomName').textContent=r.name;document.getElementById('roomText').textContent=r.text;
+  await new Promise(res=>{walk.onfirst=()=>{walk.onfirst=null;res();};walk.load('pano/'+r.id,isTouch?1024:2048);});
+  const fov=isTouch?100:92;
+  walk.lookAt(r.yaw-12,r.pitch,fov+18);walk.fade=instant?0:1;
+  roomBox.classList.remove('swap');
+  await walk.animate({fov,fade:0,yaw:r.yaw},instant?1:900);
+  walk.idle=performance.now();busy=false;
+}
+document.getElementById('prevBtn').onclick=()=>go(cur-1);
+document.getElementById('nextBtn').onclick=()=>go(cur+1);
+document.getElementById('zinBtn').onclick=()=>walk.animate({fov:Math.max(35,walk.fov-15)},300);
+document.getElementById('zoutBtn').onclick=()=>walk.animate({fov:Math.min(110,walk.fov+15)},300);
+const viewer=document.getElementById('viewer');
+document.getElementById('fullBtn').onclick=()=>{
+  if(viewer.requestFullscreen&&!isTouch){document.fullscreenElement?document.exitFullscreen():viewer.requestFullscreen();}
+  else{viewer.classList.toggle('full');document.body.style.overflow=viewer.classList.contains('full')?'hidden':'';}
+};
+addEventListener('keydown',e=>{const r=viewer.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;
+  if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);if(e.key==='Escape'&&viewer.classList.contains('full'))document.getElementById('fullBtn').click();});
+// старт прогулянки, коли блок з'являється на екрані
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;go(0,true);}},{rootMargin:'300px'}).observe(viewer);
+function goWalk(id){started=true;document.getElementById('walk').scrollIntoView({behavior:'smooth'});setTimeout(()=>go(ROOMS.findIndex(r=>r.id===id),cur<0),cur<0?0:600);}
+
+/* нахил телефону */
+const gyroBtn=document.getElementById('gyroBtn');let gyro=null;
+gyroBtn.onclick=async()=>{
+  if(gyro){removeEventListener('deviceorientation',gyro);gyro=null;gyroBtn.classList.remove('on');walk.auto=1.2;return;}
+  if(window.DeviceOrientationEvent?.requestPermission){try{if(await DeviceOrientationEvent.requestPermission()!=='granted')return;}catch(e){return;}}
+  let a0=null,y0=0;walk.auto=0;
+  gyro=e=>{if(e.alpha==null)return;if(a0===null){a0=e.alpha;y0=walk.yaw*180/Math.PI;}
+    walk.lookAt(y0-(e.alpha-a0),Math.max(-80,Math.min(80,e.beta-80)));};
+  addEventListener('deviceorientation',gyro);gyroBtn.classList.add('on');
+};
+
+
+/* ===== 3D-модель ===== */
+(function(){
+  const wrap=document.getElementById('modelWrap');let model=null;
+  const start=()=>{if(model||!window.THREE||!THREE.OrbitControls)return;
+    fetch('school-map.json').then(r=>r.json()).then(data=>{
+      model=new SchoolModel(wrap,data,{zoom:false});window.model=model;
+      model.addLabel('Вхід до початкової школи',model._entrance,()=>goWalk('entrance'));
+      model.addLabel('Спортзал',model._gym,()=>goWalk('gym'));
+      model.addLabel('Подвір\'я',model._yard,()=>goWalk('yard'));
+      if(model._soccer)model.addLabel('Футбольне поле',model._soccer,()=>goWalk('yard'));
+      if(model._basketball)model.addLabel('Баскетбол',model._basketball,()=>goWalk('yard'));
+      document.getElementById('mIn').onclick=()=>model.zoom(.78);
+      document.getElementById('mOut').onclick=()=>model.zoom(1.28);
+      if(isTouch){model.controls.enabled=false;}
+    });};
+  new IntersectionObserver(es=>{if(es[0].isIntersecting)start();},{rootMargin:'400px'}).observe(wrap);
+  // на телефоні модель «вмикається» кнопкою, щоб не заважати гортати сторінку
+  const tb=document.getElementById('mTouch');
+  tb.onclick=()=>{if(!model)return;const on=!model.controls.enabled;model.controls.enabled=on;wrap.classList.toggle('active',on);tb.textContent=on?'Готово':'Покрутити модель';};
+})();
+
+/* ===== цінності ===== */
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);}}),{threshold:.15}).observe(document.getElementById('valuesBox'));
+
+
+/* ===== питання й відповіді ===== */
+(function(){
+const T={all:'Усі',in:'Вступ',move:'Перехід і вихід',docs:'Довідки',life:'Шкільне життя',rights:'Права й безпека'};
+const Q=[
+ ['in','Які документи потрібні, щоб віддати дитину в 1 клас?',`<ul><li>заява одного з батьків (подається онлайн за QR-кодом або в ліцеї);</li><li>копія свідоцтва про народження дитини (оригінал — показати);</li><li>медична довідка за формою 086-1/о.</li></ul>Дітей, які живуть поруч із ліцеєм, зараховують першочергово — може знадобитися документ про місце проживання.`],
+ ['in','Коли починається запис до 1 класу?','Набір оголошуємо навесні, а запис іде онлайн. Слідкуйте за дошкою оголошень на цьому сайті — там з\'являються QR-код для запису і списки зарахованих.'],
+ ['in','Як перевести дитину до вас з іншої школи?',`<ul><li>подзвоніть і дізнайтеся, чи є місце в потрібному класі;</li><li>напишіть заяву на ім\'я директора;</li><li>принесіть копію свідоцтва про народження, медичну довідку 086-1/о та особову справу учня з попередньої школи.</li></ul>`],
+ ['in','Як вступити до 10 класу?','Потрібні заява, свідоцтво про базову середню освіту (після 9 класу), копія свідоцтва про народження або паспорта та медична довідка. Умови набору на поточний рік уточнюйте в ліцеї.'],
+ ['move','Як забрати документи і піти зі школи?',`<ul><li>напишіть заяву на ім\'я директора про вибуття (вкажіть, куди переходить дитина);</li><li>ліцей видасть особову справу учня;</li><li>поверніть підручники до бібліотеки.</li></ul>Якщо дитина переходить в іншу школу, краще спершу домовитися з новою школою.`],
+ ['move','Ми їдемо за кордон. Що робити зі школою?','Напишіть заяву про вибуття із зазначенням країни. Дитина також може продовжити навчання в нашому ліцеї дистанційно або на сімейній формі — поговоріть про це з адміністрацією.'],
+ ['move','Чи можна вчитися вдома або дистанційно?','Так. Закон дозволяє обирати форму навчання: очна, дистанційна, сімейна (домашня), екстернат. Для цього пишуть заяву, а дитина складає атестацію в ліцеї. Статут теж гарантує право обирати вид і форму освіти (п. 4.4.1).'],
+ ['docs','Як отримати довідку, що дитина тут навчається?','Зверніться до канцелярії (секретаря) ліцею особисто або зателефонуйте: (044) 250-64-75. Візьміть із собою документ, що посвідчує особу.'],
+ ['docs','Де подивитися статут, звіти та кошторис?','Статут — трохи нижче на цій сторінці, його можна гортати. Звіти, накази та «Прозорі фінанси» — у списку документів у розділі «Контакти», а все разом — в архіві новин і документів.'],
+ ['life','Чи обов\'язково здавати гроші на клас чи школу?','Ні. Будь-які платні послуги в ліцеї — лише добровільно (Статут, п. 5.9). Рішення батьківського комітету батьки виконують теж тільки на добровільних засадах (п. 3.19).'],
+ ['life','Що відбувається під час повітряної тривоги?','Учні разом із вчителями спускаються в укриття. Там є парти, лавки і світло. Подивитися укриття можна в прогулянці 360° на цьому сайті.'],
+ ['life','Чи є в ліцеї їдальня і гуртки?','Так: велика їдальня і понад десяток гуртків — танці, театр, спорт, шахи, айкідо та інші. Оберіть день і клас на «шкільній дошці» вище — і побачите, що підходить.'],
+ ['life','Якою мовою навчають?','Державною — українською (Статут, п. 1.12).'],
+ ['rights','Що робити, якщо дитину цькують (булінг)?','Напишіть заяву директору. Ліцей зобов\'язаний розглянути її, провести розслідування і зібрати комісію, а дитині — надати психологічну допомогу (Статут, п. 3.6.1 і 4.4.1). Якщо треба, школа повідомляє поліцію та службу у справах дітей.'],
+ ['rights','Які права мають батьки?','Отримувати інформацію про навчання дитини, обирати форму освіти, брати участь у батьківському самоврядуванні, давати або не давати згоду на обстеження й опитування дитини, вимагати розслідування випадків булінгу (Статут, п. 4.4.1).'],
+ ['rights','Хто керує ліцеєм?','Засновник — Київська міська рада. Щоденно ліцеєм керує директор, а важливі рішення про навчання ухвалює педагогічна рада (Статут, розділ III).'],
+];
+const list=document.getElementById('flist'),chips=document.getElementById('fchips'),inp=document.getElementById('fq'),empty=document.getElementById('fempty');
+let topic='all';
+Q.forEach(([t,q,a],i)=>{const d=document.createElement('details');d.className='qa';d.dataset.t=t;d.dataset.q=q;d.dataset.a=a;
+  d.innerHTML=`<summary><span class="ic">+</span><span><small>${T[t]}</small><span class="qt">${q}</span></span></summary><div class="ans">${a}</div>`;list.appendChild(d);});
+Object.entries(T).forEach(([k,v])=>{const b=document.createElement('button');b.textContent=v;b.setAttribute('aria-pressed',k==='all');
+  b.onclick=()=>{topic=k;[...chips.children].forEach(c=>c.setAttribute('aria-pressed',c===b));filter();};chips.appendChild(b);});
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function filter(){
+  const v=inp.value.trim().toLowerCase();let n=0;
+  list.querySelectorAll('.qa').forEach(d=>{
+    const txt=(d.dataset.q+' '+d.dataset.a.replace(/<[^>]+>/g,' ')).toLowerCase();
+    const ok=(topic==='all'||d.dataset.t===topic)&&(!v||v.split(/\s+/).every(w=>txt.includes(w)));
+    d.classList.toggle('hide',!ok);if(ok)n++;
+    const qt=d.querySelector('.qt');qt.innerHTML=v?d.dataset.q.replace(new RegExp('('+v.split(/\s+/).map(esc).join('|')+')','gi'),'<mark>$1</mark>'):d.dataset.q;
+    if(v&&ok&&n<=2)d.open=true;
+  });
+  empty.style.display=n?'none':'block';
+}
+inp.addEventListener('input',filter);
+list.addEventListener('toggle',e=>{if(e.target.open)list.querySelectorAll('.qa[open]').forEach(d=>{if(d!==e.target&&!inp.value)d.open=false;});},true);
+list.querySelectorAll('.qa')[0].open=true;
+})();
+
+/* ===== статут: гортання ===== */
+(function(){
+const N=18;let pg=1;
+const CH=[['Загальні положення','Назва, адреса, засновник, мова навчання',2],['Мета, завдання і принципи','Для чого існує ліцей і на чому тримається',3],
+ ['Управління ліцеєм','Засновник, директор, педрада, самоврядування',5],['Учасники освітнього процесу','Права й обов\'язки учнів, вчителів, батьків',12],
+ ['Кошти і майно','Звідки гроші та як їх витрачають',17],['Реорганізація чи ліквідація','Хто і як це вирішує',18]];
+const toc=document.getElementById('toc');
+CH.forEach(([t,d,p])=>{const li=document.createElement('li');li.innerHTML=`<button><span><b>${t}</b><span>${d}</span></span><em>с. ${p}</em></button>`;li.firstChild.onclick=()=>go(p);toc.appendChild(li);});
+const img=document.getElementById('stImg'),pgl=document.getElementById('stPg'),strip=document.getElementById('stStrip');
+for(let i=1;i<=N;i++){const b=document.createElement('button');b.setAttribute('aria-label','Сторінка '+i);b.onclick=()=>go(i);strip.appendChild(b);}
+const src=i=>`docs/statut/p${String(i).padStart(2,'0')}.jpg`;
+function mark(){pgl.textContent=`Сторінка ${pg} з ${N}`;[...strip.children].forEach((b,i)=>b.setAttribute('aria-current',i+1===pg));
+  let cur=0;CH.forEach((c,i)=>{if(pg>=c[2])cur=i;});[...toc.querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-current',pg>1&&i===cur));}
+function go(p){p=Math.max(1,Math.min(N,p));if(p===pg)return;const fwd=p>pg;pg=p;
+  img.className=fwd?'out':'in';const pre=new Image();pre.src=src(p);
+  setTimeout(()=>{img.src=src(p);img.alt='Статут ліцею, сторінка '+p;img.className=fwd?'in':'out';requestAnimationFrame(()=>requestAnimationFrame(()=>img.className=''));
+    new Image().src=src(Math.min(N,p+1));},220);mark();}
+document.getElementById('stPrev').onclick=()=>go(pg-1);document.getElementById('stNext').onclick=()=>go(pg+1);
+let sx=null;const sh=document.getElementById('sheet');
+sh.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+sh.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){go(pg+(dx<0?1:-1));sh._swiped=true;}});
+const zoom=document.getElementById('zoom'),zi=document.getElementById('zoomImg');
+sh.onclick=()=>{if(sh._swiped){sh._swiped=false;return;}zi.src=src(pg);zi.alt=img.alt;zoom.classList.add('on');document.body.style.overflow='hidden';};
+sh.onkeydown=e=>{if(e.key==='Enter')sh.onclick();};
+zoom.onclick=()=>{zoom.classList.remove('on');document.body.style.overflow='';};
+addEventListener('keydown',e=>{const r=document.getElementById('statut').getBoundingClientRect();if(r.top>innerHeight*.5||r.bottom<innerHeight*.5)return;
+  if(e.key==='ArrowRight')go(pg+1);if(e.key==='ArrowLeft')go(pg-1);if(e.key==='Escape')zoom.onclick();});
+mark();
+})();
+
+/* ===== шапка: темна/світла ===== */
+const header=document.getElementById('top');
+const darkSecs=[...document.querySelectorAll('[data-theme=dark]')];
+function onScroll(){
+  const y=60;let dark=false;for(const s of darkSecs){const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y){dark=true;break;}}
+  const atHero=hero.getBoundingClientRect().bottom>60;
+  header.classList.toggle('solid',!atHero);header.classList.toggle('dark',!atHero&&dark);
+  // легкий зум подвір'я під час прокрутки
+  if(!heroPano.failed&&!heroPano._anim&&hero.classList.contains('ready')){const p=Math.min(1,scrollY/innerHeight);const base=isTouch?104:94;if(p>0)heroPano.setFov(base-p*10);}
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const mbar=document.getElementById('mbar');
+addEventListener('scroll',()=>{const r=document.getElementById('admission').getBoundingClientRect();mbar.classList.toggle('on',scrollY>innerHeight*.8&&!(r.top<innerHeight&&r.bottom>0));},{passive:true});
+
+/* ===== поява, лічильники, смужки ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');io.unobserve(el);
+  el.querySelectorAll('[data-count]').forEach(countUp);if(el.matches('[data-count]'))countUp(el);
+  el.querySelectorAll('.track i').forEach(i=>i.style.width=(+i.dataset.w-100)+'%');
+}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+function countUp(el){
+  if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.count,dec=el.dataset.dec;const t0=performance.now(),d=1600;
+  (function step(t){const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e)+(dec&&k===1?','+dec:'');if(k<1)requestAnimationFrame(step);})(t0);
+}
+
+/* ===== паперовий літачок ===== */
+const plane=document.getElementById('plane');
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){plane.classList.remove('go');void plane.offsetWidth;plane.classList.add('go');}}),{threshold:.35}).observe(document.getElementById('news'));
+
+/* ===== живий дзвоник ===== */
+// Розклад дзвінків приблизний — уточнити у школи.
+const BELLS=[['8:30','9:15'],['9:25','10:10'],['10:30','11:15'],['11:35','12:20'],['12:30','13:15'],['13:25','14:10'],['14:20','15:05']];
+function bell(){
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Kyiv'}));
+  const d=now.getDay(),m=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
+  const box=document.getElementById('bell'),txt=document.getElementById('bellText'),bar=document.getElementById('bellBar');
+  const mins=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};const left=x=>Math.ceil(x)+' хв';
+  box.classList.remove('ring');bar.style.width='0';
+  if(d===0||d===6){txt.innerHTML='<b>Сьогодні вихідний.</b> Але гуртки працюють — розклад нижче.';return;}
+  for(let i=0;i<BELLS.length;i++){const s=mins(BELLS[i][0]),e=mins(BELLS[i][1]);
+    if(m<s){if(i===0){txt.innerHTML=`<b>Перший дзвоник о 8:30.</b> Ще ${left(s-m)}.`;return;}
+      const ps=mins(BELLS[i-1][1]);txt.innerHTML=`<b>Перерва.</b> До ${i+1}-го уроку ${left(s-m)}.`;box.classList.add('ring');bar.style.width=((m-ps)/(s-ps)*100)+'%';return;}
+    if(m<e){txt.innerHTML=`<b>Йде ${i+1}-й урок.</b> До дзвінка ${left(e-m)}.`;bar.style.width=((m-s)/(e-s)*100)+'%';return;}}
+  txt.innerHTML='<b>Уроки на сьогодні закінчились.</b> Час для гуртків!';
+}
+bell();setInterval(bell,20000);
+
+/* ===== гуртки ===== */
+const DAYS=['Пн','Вт','Ср','Чт','Пт','Сб'];
+const CLUBS=[
+ {n:'Чарівний бісер',t:'Петренко Н. П.',s:[[2,'15:00–16:00',1,1],[4,'14:10–17:10',2,4]]},
+ {n:'Гімнастика',t:'Грюнвальд Ж. Н.',s:[[0,'16:30–20:00',3,10],[1,'18:30–20:00',3,10],[2,'16:30–20:00',3,10],[3,'18:30–20:00',3,10],[4,'16:30–20:00',3,10],[5,'11:00–15:00',3,10]]},
+ {n:'Тхеквондо',t:'Фірсов М. В.',s:[[1,'16:00–20:00',1,11],[3,'17:00–20:00',1,11],[5,'10:00–11:00',1,11]]},
+ {n:'«Адажіо» — танці',t:'Кравченко І. О.',s:[0,1,2,3,4].map(d=>[d,'15:00–17:00',1,7])},
+ {n:'Волейбол',t:'Осипенко',s:[[3,'15:00–17:00',7,10]]},
+ {n:'Історичний гурток',t:'Дзюбак С. О.',s:[[0,'15:00–16:45',9,10],[2,'15:00–16:45',9,11],[3,'15:00–16:45',10,11],[5,'12:00–14:45',9,11]]},
+ {n:'Вокально-естрадний',t:'Саченко О. В.',s:[[0,'14:00–15:20',1,4],[3,'15:00–17:00',5,9],[4,'14:00–15:00',1,4]]},
+ {n:'Театр «Первоцвіт»',t:'Гаджилова О. В.',s:[[1,'14:00–18:30',3,9],[3,'14:00–18:30',3,9]]},
+ {n:'Шаховий клуб',t:'Пацьора Л. О.',s:[[3,'14:00–16:00',3,9]]},
+ {n:'Айкідо',t:'Павленко Ю. В.',s:[0,2,4].flatMap(d=>[[d,'16:00–17:00',1,2],[d,'17:15–18:15',3,6]])},
+ {n:'Різьба по дереву',t:'Снігірьов І. А.',s:[[2,'14:00–17:00',5,9],[3,'14:00–15:00',5,9]]},
+ {n:'Бальні танці',t:'Куцик О. О.',s:[0,2,4].map(d=>[d,'15:00–18:00',1,11])},
+];
+let day=Math.min(5,Math.max(0,(new Date().getDay()+6)%7)),grade=5;
+const daysBox=document.getElementById('days'),list=document.getElementById('clubList');
+DAYS.forEach((d,i)=>{const b=document.createElement('button');b.textContent=d;b.setAttribute('aria-pressed',i===day);
+  b.onclick=()=>{day=i;[...daysBox.children].forEach((x,j)=>x.setAttribute('aria-pressed',j===i));renderClubs();};daysBox.appendChild(b);});
+const gIn=document.getElementById('grade'),gOut=document.getElementById('gradeOut');
+gIn.oninput=()=>{grade=+gIn.value;gOut.textContent=grade+' клас';renderClubs();};
+function renderClubs(){
+  const items=[];CLUBS.forEach(c=>c.s.forEach(([d,time,a,b])=>{if(d===day&&grade>=a&&grade<=b)items.push({...c,time});}));
+  items.sort((x,y)=>x.time.localeCompare(y.time));
+  list.innerHTML=items.length?items.map((c,i)=>`<div class="club" style="animation-delay:${i*60}ms"><p class="when">${c.time}</p><h3>${c.n}</h3><p>${c.t}</p></div>`).join('')
+    :`<div class="empty">Цього дня для ${grade} класу гуртків немає — спробуйте інший день ✎</div>`;
+}
+renderClubs();
+
+/* ===== стопка фото ===== */
+const PHOTOS=[['last-bell.jpg','Останній дзвоник'],['concert-mykolai.jpg','Концерт до Миколая'],['dance1.jpg','Танцюємо на подвір\'ї'],
+ ['teachers-day.jpg','День вчителя'],['kvk.jpg','КВК'],['graduates.jpg','Випускний'],['sept1.jpg','1 вересня'],['concert.jpg','Новорічний концерт'],['pride.jpg','Гордість школи']];
+const stack=document.getElementById('stack');const rnd=i=>[(i*37%11-5)*1.1,(i*53%9-4)*4,(i*29%7-3)*4];
+PHOTOS.forEach(([f,c],i)=>{const fig=document.createElement('figure');fig.className='polaroid';
+  fig.innerHTML=`<img src="img/${f}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption>`;
+  const[r,x,y]=rnd(i);fig.style.cssText=`--r:${r}deg;--x:${x}px;--y:${y}px;z-index:${PHOTOS.length-i}`;stack.appendChild(fig);});
+function nextPhoto(){const figs=[...stack.children].sort((a,b)=>b.style.zIndex-a.style.zIndex);const top=figs[0];top.classList.add('out');
+  setTimeout(()=>{figs.forEach(f=>f.style.zIndex=+f.style.zIndex+1);top.style.zIndex=1;top.classList.remove('out');},450);}
+stack.onclick=nextPhoto;stack.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();nextPhoto();}};
+
+/* ===== меню на телефоні ===== */
+const mb=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+mb.onclick=()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Закрити':'Меню';};
+nav.querySelectorAll('a').forEach(a=>a.onclick=()=>{nav.classList.remove('open');mb.textContent='Меню';});
+</script>
+</body>
+</html>
