@@ -47,7 +47,7 @@ class Pano{
     const seq=want>1024?[1024,want]:[want];
     const token=this._token=Symbol();
     for(let i=0;i<seq.length;i++){
-      const imgs=await Promise.all(FACES.map(f=>new Promise((res,rej)=>{const im=new Image();im.decoding='async';im.onload=()=>res(im);im.onerror=rej;im.src=`${base}/${seq[i]}/${f}.jpg`;})));
+      const imgs=await Promise.all(FACES.map(f=>new Promise((res,rej)=>{const im=new Image();im.decoding='async';im.onload=()=>res(im);im.onerror=rej;im.src=`${base}-${seq[i]}-${f}.jpg`;})));
       if(token!==this._token)return;
       this._upload(imgs);
       if(i===0&&this.onfirst){this.onfirst();}
