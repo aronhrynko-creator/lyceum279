@@ -17,6 +17,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
+@media (pointer:coarse){html{scroll-behavior:auto}}
 body{font-family:Geologica,system-ui,sans-serif;font-weight:300;color:var(--ink);background:var(--cream);line-height:1.55;font-size:clamp(16px,1.15vw,18px);overflow-x:hidden}
 a{color:inherit}
 img{display:block;max-width:100%}
@@ -159,7 +160,7 @@ h3{font-weight:500;font-size:clamp(19px,1.5vw,23px);line-height:1.25}
 .modelhead{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:28px}
 .modelhead h2{margin-bottom:0}
 .model{position:relative;height:min(74vh,720px);min-height:420px;border-radius:28px;overflow:hidden;background:#cfe3f2;box-shadow:0 50px 100px -50px rgba(27,34,51,.5);isolation:isolate}
-.model canvas{display:block;cursor:grab}
+.model canvas{display:block;cursor:grab;touch-action:none}
 .model canvas:active{cursor:grabbing}
 .mctrls{position:absolute;right:18px;top:18px;z-index:4;display:flex;flex-direction:column;gap:8px}
 .mctrls button{width:44px;height:44px;border-radius:14px;border:0;background:rgba(255,255,255,.85);color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}
@@ -447,7 +448,7 @@ footer{padding:22px var(--pad) 30px;font-size:13px;background:#0b0f2a;color:rgba
   #bell{left:var(--pad);right:var(--pad);bottom:24px;max-width:none}
   .drag{top:22%}
   .hs span{display:none}
-  .viewer{height:78svh;min-height:480px;border-radius:22px}
+  .viewer{height:64svh;min-height:420px;border-radius:22px}
   .room{left:12px;top:12px;right:68px;max-width:none;padding:12px 14px}
   .room p{font-size:14px}
   .ctrls{right:10px;top:12px}
@@ -456,6 +457,8 @@ footer{padding:22px var(--pad) 30px;font-size:13px;background:#0b0f2a;color:rgba
 }
 
 .mbar{display:none}
+.tonly{display:none}
+.touch .tonly{display:inline}
 @media (max-width:860px){
   body{font-size:16px}
   section{padding:76px 20px}
@@ -463,10 +466,8 @@ footer{padding:22px var(--pad) 30px;font-size:13px;background:#0b0f2a;color:rgba
   .lead{font-size:17px}
   .time{font-size:24px}
   .modelhead{grid-template-columns:1fr;gap:6px}
-  .model{height:64svh;min-height:400px;border-radius:22px;margin:0 -8px}
-  .model canvas{touch-action:pan-y}
-  .model.active canvas{touch-action:none}
-  .mhint{display:none}
+  .model{height:58svh;min-height:360px;border-radius:22px}
+  .mhint{font-size:12px;bottom:12px}
   .mtouch{display:block;position:absolute;left:14px;top:14px;z-index:5;border:0;border-radius:999px;padding:12px 22px;background:var(--ink);color:#fff;font-size:15px;font-weight:500;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
   .model.active .mtouch{background:var(--yellow);color:var(--ink)}
   .mlabel span{font-size:12px;padding:5px 10px}
@@ -560,7 +561,6 @@ footer{padding:22px var(--pad) 30px;font-size:13px;background:#0b0f2a;color:rgba
     </div>
     <div class="model reveal" id="modelWrap">
       <div class="mctrls"><button id="mIn" aria-label="Ближче"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="mOut" aria-label="Далі"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
-      <button class="mtouch" id="mTouch">Покрутити модель</button>
       <div class="mhint">тягніть, щоб крутити</div>
     </div>
     <p class="walknote" style="opacity:.55">Модель зроблена за планом з OpenStreetMap і фото ліцею. Пропорції приблизні.</p>
@@ -605,7 +605,7 @@ footer{padding:22px var(--pad) 30px;font-size:13px;background:#0b0f2a;color:rgba
       <button class="arrow next" id="nextBtn" aria-label="Наступна кімната"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="route" role="navigation" aria-label="Маршрут прогулянки"><ol id="route"><span class="fill" id="routeFill"></span></ol></div>
     </div>
-    <p class="walknote">Панорами з віртуального туру ліцею (vr-photo.com.ua).</p>
+    <p class="walknote"><span class="tonly">Крутіть пальцем усередині рамки, а сторінку гортайте поза нею. </span>Панорами з віртуального туру ліцею (vr-photo.com.ua).</p>
   </div>
 </section>
 
@@ -858,7 +858,7 @@ footer{padding:22px var(--pad) 30px;font-size:13px;background:#0b0f2a;color:rgba
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="pano.js?v=3"></script><script src="model.js?v=3"></script><script src="reader.js?v=3"></script>
+<script src="pano.js?v=4"></script><script src="model.js?v=4"></script><script src="reader.js?v=4"></script>
 <script>
 const isTouch=matchMedia('(pointer:coarse)').matches;
 if(isTouch)document.documentElement.classList.add('touch');
@@ -879,7 +879,7 @@ const ROOMS=[
 
 /* ===== перший екран ===== */
 const hero=document.getElementById('hero');
-const heroPano=new Pano(document.getElementById('heroCanvas'),{yaw:150,pitch:-90,fov:150,autoRotate:2.2,minFov:45,maxFov:110});
+const heroPano=new Pano(document.getElementById('heroCanvas'),{yaw:150,pitch:-90,fov:150,autoRotate:2.2,minFov:45,maxFov:110,maxDpr:isTouch?1.5:2});
 if(heroPano.failed){document.documentElement.classList.add('nogl');hero.classList.add('ready');}
 else{
   heroPano.dist=1;
@@ -900,7 +900,7 @@ else{
 }
 
 /* ===== прогулянка ===== */
-const walk=new Pano(document.getElementById('walkCanvas'),{autoRotate:1.2,minFov:35,maxFov:110,fov:isTouch?100:92});
+const walk=new Pano(document.getElementById('walkCanvas'),{autoRotate:1.2,minFov:35,maxFov:110,fov:isTouch?100:92,maxDpr:isTouch?1.5:2,touchAction:'none'});
 let cur=-1,busy=false,started=false;
 const route=document.getElementById('route'),fill=document.getElementById('routeFill');
 ROOMS.forEach((r,i)=>{const li=document.createElement('li');li.innerHTML=`<button><i></i>${r.short||r.name}</button>`;
@@ -956,20 +956,16 @@ gyroBtn.onclick=async()=>{
   const wrap=document.getElementById('modelWrap');let model=null;
   const start=()=>{if(model||!window.THREE||!THREE.OrbitControls)return;
     fetch('school-map.json').then(r=>r.json()).then(data=>{
-      model=new SchoolModel(wrap,data,{zoom:false});window.model=model;
-      model.addLabel('Вхід до початкової школи',model._entrance,()=>goWalk('entrance'));
+      model=new SchoolModel(wrap,data,{zoom:false,maxDpr:isTouch?1.5:2,lowPower:isTouch,noAutoResume:isTouch});if(isTouch)model.controls.autoRotate=false;window.model=model;
+      model.addLabel(isTouch?'Вхід':'Вхід до початкової школи',model._entrance,()=>goWalk('entrance'));
       model.addLabel('Спортзал',model._gym,()=>goWalk('gym'));
       model.addLabel('Подвір\'я',model._yard,()=>goWalk('yard'));
-      if(model._soccer)model.addLabel('Футбольне поле',model._soccer,()=>goWalk('yard'));
+      if(model._soccer)model.addLabel(isTouch?'Поле':'Футбольне поле',model._soccer,()=>goWalk('yard'));
       if(model._basketball)model.addLabel('Баскетбол',model._basketball,()=>goWalk('yard'));
       document.getElementById('mIn').onclick=()=>model.zoom(.78);
       document.getElementById('mOut').onclick=()=>model.zoom(1.28);
-      if(isTouch){model.controls.enabled=false;}
     });};
   new IntersectionObserver(es=>{if(es[0].isIntersecting)start();},{rootMargin:'400px'}).observe(wrap);
-  // на телефоні модель «вмикається» кнопкою, щоб не заважати гортати сторінку
-  const tb=document.getElementById('mTouch');
-  tb.onclick=()=>{if(!model)return;const on=!model.controls.enabled;model.controls.enabled=on;wrap.classList.toggle('active',on);tb.textContent=on?'Готово':'Покрутити модель';};
 })();
 
 /* ===== цінності ===== */

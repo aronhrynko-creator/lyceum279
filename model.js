@@ -40,7 +40,7 @@ class SchoolModel{
   constructor(wrap,data,opt={}){
     this.wrap=wrap;this.data=data;this.opt=opt;
     const r=this.renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
-    r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.82;
+    r.setPixelRatio(Math.min(devicePixelRatio,opt.maxDpr||2));r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.82;
     r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
     wrap.prepend(r.domElement);
     const s=this.scene=new THREE.Scene();s.background=new THREE.Color('#cfe3f2');s.fog=new THREE.Fog('#cfe3f2',420,1100);
@@ -50,8 +50,8 @@ class SchoolModel{
     c.target.set(10,0,0);c.enableDamping=true;c.dampingFactor=.07;c.minDistance=55;c.maxDistance=360;c.maxPolarAngle=1.38;c.minPolarAngle=.25;
     c.enablePan=false;c.enableZoom=!!opt.zoom;c.autoRotate=true;c.autoRotateSpeed=.55;c.rotateSpeed=.6;
     cam.position.set(150,78,150);c.update();
-    c.addEventListener('start',()=>{c.autoRotate=false;clearTimeout(this._ar);});
-    c.addEventListener('end',()=>{this._ar=setTimeout(()=>c.autoRotate=true,5000);});
+    c.addEventListener('change',()=>this._need=true);c.addEventListener('start',()=>{c.autoRotate=false;clearTimeout(this._ar);this._loop();});
+    c.addEventListener('end',()=>{if(!opt.noAutoResume)this._ar=setTimeout(()=>{c.autoRotate=true;this._loop();},5000);});
     this.labels=[];this.visible=true;
     new ResizeObserver(()=>this.resize()).observe(wrap);this.resize();
     new IntersectionObserver(e=>{this.visible=e[0].isIntersecting;if(this.visible)this._loop();}).observe(wrap);
@@ -234,13 +234,15 @@ class SchoolModel{
     this.labels.push({el,pos});return el;
   }
   resize(){const w=this.wrap.clientWidth,h=this.wrap.clientHeight;if(!w||!h)return;this.renderer.setSize(w,h,false);this.renderer.domElement.style.width=w+'px';this.renderer.domElement.style.height=h+'px';
-    this.camera.aspect=w/h;this.camera.fov=w<700?42:32;this.camera.updateProjectionMatrix();}
+    this._need=true;this.camera.aspect=w/h;this.camera.fov=w<700?42:32;this.camera.updateProjectionMatrix();}
   zoom(k){const c=this.controls,cam=this.camera;const v=cam.position.clone().sub(c.target);const L=Math.max(c.minDistance,Math.min(c.maxDistance,v.length()*k));
-    const from=v.length(),t0=performance.now();const anim=()=>{const e=Math.min(1,(performance.now()-t0)/350);v.setLength(from+(L-from)*(1-Math.pow(1-e,3)));cam.position.copy(c.target).add(v);if(e<1)requestAnimationFrame(anim);};anim();}
+    const from=v.length(),t0=performance.now();const anim=()=>{const e=Math.min(1,(performance.now()-t0)/350);v.setLength(from+(L-from)*(1-Math.pow(1-e,3)));cam.position.copy(c.target).add(v);this._need=true;this._loop();if(e<1)requestAnimationFrame(anim);};anim();}
   _loop(){
     if(this._raf)return;
     const tick=t=>{this._raf=0;if(!this.visible||document.hidden)return;
       this.controls.update();
+      const live=this.controls.autoRotate||this._need||!this.opt.lowPower;this._need=false;
+      if(!live){this._idleFrames=(this._idleFrames||0)+1;if(this._idleFrames>20){this._raf=0;return;}}else this._idleFrames=0;
       // прапор майорить
       if(this.flag){const a=this.flag.geometry.attributes.position,b=this._flagBase;for(let i=0;i<a.count;i++){const x=b[i*3];a.array[i*3+2]=Math.sin(x*1.6-t*.004)*.18*(x/3);}a.needsUpdate=true;}
       this.renderer.render(this.scene,this.camera);

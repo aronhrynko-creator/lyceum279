@@ -38,7 +38,7 @@ class Pano{
     new IntersectionObserver(e=>{this.visible=e[0].isIntersecting;if(this.visible)this._kick();},{threshold:0}).observe(canvas);
     this._t=performance.now();this._raf=0;this._kick();
   }
-  _resize(){const d=Math.min(devicePixelRatio||1,2);const w=Math.round(this.c.clientWidth*d),h=Math.round(this.c.clientHeight*d);
+  _resize(){const d=Math.min(devicePixelRatio||1,this.opt.maxDpr||2);const w=Math.round(this.c.clientWidth*d),h=Math.round(this.c.clientHeight*d);
     if(w&&h&&(this.c.width!==w||this.c.height!==h)){this.c.width=w;this.c.height=h;}this.dirty=true;this._kick();}
   async load(base,size){
     // спершу маленька версія, потім велика
@@ -64,7 +64,7 @@ class Pano{
   }
   _bind(){
     const c=this.c;let down=null,last=null,pts=new Map(),pinch0=0,fov0=0;
-    c.style.touchAction='pan-y';
+    c.style.touchAction=this.opt.touchAction||'pan-y';
     c.addEventListener('pointerdown',e=>{pts.set(e.pointerId,e);if(pts.size===2){const[a,b]=[...pts.values()];pinch0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);fov0=this.fov;}
       down={x:e.clientX,y:e.clientY,t:performance.now(),moved:false};last={x:e.clientX,y:e.clientY,t:performance.now()};this.vy=this.vp=0;this.idle=performance.now();c.setPointerCapture?.(e.pointerId);c.classList.add('grab');});
     c.addEventListener('pointermove',e=>{if(!down)return;pts.set(e.pointerId,e);
@@ -72,9 +72,9 @@ class Pano{
       const k=this.fov*D2R/c.clientHeight;const dx=e.clientX-last.x,dy=e.clientY-last.y;
       if(Math.abs(e.clientX-down.x)+Math.abs(e.clientY-down.y)>4)down.moved=true;
       this.yaw-=dx*k;this.pitch+=dy*k;this._clamp();
-      const dt=Math.max(1,performance.now()-last.t);this.vy=-dx*k/dt*16;this.vp=dy*k/dt*16;
+      const dt=Math.max(8,performance.now()-last.t);const cap=.035;const nvy=Math.max(-cap,Math.min(cap,-dx*k/dt*16)),nvp=Math.max(-cap,Math.min(cap,dy*k/dt*16));this.vy=this.vy*.55+nvy*.45;this.vp=this.vp*.55+nvp*.45;
       last={x:e.clientX,y:e.clientY,t:performance.now()};this.idle=performance.now();this.dirty=true;this._kick();});
-    const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch0=0;if(!pts.size){c.classList.remove('grab');
+    const up=e=>{if(last&&performance.now()-last.t>90){this.vy=0;this.vp=0;}pts.delete(e.pointerId);if(pts.size<2)pinch0=0;if(!pts.size){c.classList.remove('grab');
       if(down&&!down.moved&&this.onpick){const r=c.getBoundingClientRect();this.onpick(this.pick(e.clientX-r.left,e.clientY-r.top));}down=null;this._kick();}};
     c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
     if(this.opt.wheel)c.addEventListener('wheel',e=>{e.preventDefault();this.setFov(this.fov*(1+e.deltaY*.0012));},{passive:false});
@@ -105,7 +105,7 @@ class Pano{
     this._raf=0;const dt=Math.min(64,now-this._t);this._t=now;
     if(this._anim)this._anim(now);
     let moving=!!this._anim;
-    if(Math.abs(this.vy)>1e-5||Math.abs(this.vp)>1e-5){this.yaw+=this.vy*dt/16;this.pitch+=this.vp*dt/16;this._clamp();this.vy*=.92;this.vp*=.92;moving=true;this.dirty=true;}
+    if(Math.abs(this.vy)>1e-5||Math.abs(this.vp)>1e-5){this.yaw+=this.vy*dt/16;this.pitch+=this.vp*dt/16;this._clamp();const f=Math.pow(.9,dt/16);this.vy*=f;this.vp*=f;moving=true;this.dirty=true;}
     if(this.auto&&!this._anim&&now-this.idle>3500&&this.visible&&!document.hidden){this.yaw+=this.auto*D2R*dt/1000;this.pitch*=.995;this.dirty=true;moving=true;}
     if(this.dirty&&this.tex&&this.visible){this._draw();this.dirty=false;}
     if(moving&&this.visible)this._kick();
