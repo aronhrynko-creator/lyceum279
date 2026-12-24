@@ -172,7 +172,8 @@ h3{font-weight:500;font-size:clamp(19px,1.5vw,23px);line-height:1.25}
 .mlabel i{position:relative;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.3);flex:none}
 .mlabel i::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--yellow)}
 .mlabel i::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #fff;animation:pulse 2s ease-out infinite}
-.mlabel span{background:#fff;padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px -6px rgba(0,0,0,.35);white-space:nowrap;transition:background .2s}
+.mlabel span{background:#fff;padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px -6px rgba(0,0,0,.35);white-space:nowrap;transition:background .2s,opacity .2s}
+.mlabel.mini span{opacity:0;pointer-events:none}
 .mlabel:hover span{background:var(--yellow)}
 
 /* ---------- цінності ---------- */
@@ -582,7 +583,7 @@ footer{padding:22px var(--pad) 30px;font-size:13px;background:#0b0f2a;color:rgba
       <div class="mctrls"><button id="mIn" aria-label="Ближче"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="mOut" aria-label="Далі"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
       <div class="mhint">тягніть, щоб крутити</div>
     </div>
-    <p class="walknote" style="opacity:.55">Модель зроблена за аерознімком і фото будівлі, карта довкола — OpenStreetMap. Фасади з боку саду показані приблизно.</p>
+    <p class="walknote" style="opacity:.55">Модель зроблена за аерознімком і фото будівлі, карта довкола — OpenStreetMap. Задню частину школи показано приблизно.</p>
   </div>
 </section>
 
@@ -877,7 +878,7 @@ footer{padding:22px var(--pad) 30px;font-size:13px;background:#0b0f2a;color:rgba
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="pano.js?v=6"></script><script src="model.js?v=6"></script><script src="reader.js?v=5"></script>
+<script src="pano.js?v=6"></script><script src="model.js?v=7"></script><script src="reader.js?v=5"></script>
 <script>
 const isTouch=matchMedia('(pointer:coarse)').matches;
 if(isTouch)document.documentElement.classList.add('touch');

@@ -141,6 +141,8 @@ class SchoolModel{
     const d=this.data,s=this.scene;
     // земля
     const ground=new THREE.Mesh(new THREE.CircleGeometry(900,64),new THREE.MeshLambertMaterial({color:'#a3b283'}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;s.add(ground);
+    // огорожа за школою відсунута, щоб рівна задня стіна вміщалася на ділянці
+    const gr=this.data.grounds;if(gr.length===9)gr.splice(8,0,[-29,-70]);
     this._site();
     this._school();this._pitches();this._trees();this._houses();this._fence();
     const seen=new Set();s.traverse(o=>{const m=o.material;if(m&&!m.map&&m.color&&!seen.has(m)){seen.add(m);m.color.convertSRGBToLinear();}});
@@ -216,11 +218,13 @@ class SchoolModel{
       [P.plain,[8.2,38.3],[7,38.3]],[P.plain,[7,38.3],[7,41.5]],[P.plain,[7,41.5],[-11,41.5]],[P.back,[-11,41.5],[-11,27]],[P.back,[-11,27],[-6,27]],[P.back,[-6,27],[-6,19]],
       [P.glassBay,...curve([-6,19],[-10.4,15],[-6,11],14)],[P.back,[-6,11],[-6,3]],[P.back,[-6,3],[-10.2,3]],[P.back,[-10.2,3],[-10.2,-12]]]);
     // північний корпус із заокругленою вежею
-    vol(16,[[null,[1,-30],[16.6,-30]],[null,[16.6,-30],[16.6,-42.3]],[P.back,...curve([16.6,-42.3],[16.8,-55],[14,-65.5],10)],[P.back,[14,-65.5],[31,-69]],[P.endTower,[31,-69],[31,-60]],[P.northEast,[31,-60],[31,-18.2]],
+    vol(16,[[null,[1,-30],[16.6,-30]],[null,[16.6,-30],[16.6,-67],[31,-67]],[P.endTower,[31,-67],[31,-60]],[P.northEast,[31,-60],[31,-18.2]],
       [P.yellow,[31,-18.2],[29.6,-18.2]],[P.stairDoor,[29.6,-18.2],[29.6,-14.8]],[P.yellow,[29.6,-14.8],[31.5,-14.8]],[P.towerEast,...curve([31.5,-14.8],[31.4,-10.6],[27.8,-8.3])],
       [P.lines,...curve([27.8,-8.3],[25.2,-9.8],[23.4,-12.2],8)],[P.creamRib,[23.4,-12.2],[23.4,-13.6]],[P.entrance,[23.4,-13.6],[16,-13.6]],[P.yellow,[16,-13.6],[16,-12]],[P.yellowSouth,[16,-12],[7,-12]],[null,[7,-12],[1,-12]],[null,[1,-12],[1,-30]]]);
     // спортзал: дах на одному рівні із сусідніми корпусами
-    vol(16,[[P.gym,[-17.2,-42.3],[16.6,-42.3]],[null,[16.6,-42.3],[16.6,-30]],[null,[16.6,-30],[1,-30]],[null,[1,-30],[1,-12]],[null,[1,-12],[-10.2,-12]],[P.gymSide,[-10.2,-12],[-17.2,-12]],[P.gym,[-17.2,-12],[-17.2,-42.3]]]);
+    vol(16,[[null,[-17.2,-67],[16.6,-67]],[null,[16.6,-67],[16.6,-30]],[null,[16.6,-30],[1,-30]],[null,[1,-30],[1,-12]],[null,[1,-12],[-10.2,-12]],[P.gymSide,[-10.2,-12],[-17.2,-12]],[P.gym,[-17.2,-12],[-17.2,-67]]]);
+    // задня стіна: одна рівна площина на обидва корпуси (уступ прибрано на прохання замовника)
+    strip([[-17.2,-67],[31,-67]],P.back,0,16);
     // перехід між корпусами
     vol(15.3,[[P.link,[-13.5,41.5],[-11,41.5]],[null,[-11,41.5],[7,41.5]],[P.link,[7,41.5],[10.8,41.5]],[P.plain,[10.8,41.5],[10.8,44]],[null,[10.8,44],[10.8,54]],[null,[10.8,54],[-13.5,54]],[null,[-13.5,54],[-13.5,44]],[P.plain,[-13.5,44],[-13.5,41.5]]]);
     // крила головного фасаду: східне й дзеркальне західне
@@ -398,6 +402,15 @@ class SchoolModel{
     this._need=true;this.camera.aspect=w/h;this.camera.fov=w<700?42:32;this.camera.updateProjectionMatrix();}
   zoom(k){const c=this.controls,cam=this.camera;const v=cam.position.clone().sub(c.target);const L=Math.max(c.minDistance,Math.min(c.maxDistance,v.length()*k));
     const from=v.length(),t0=performance.now();const anim=()=>{const e=Math.min(1,(performance.now()-t0)/350);v.setLength(from+(L-from)*(1-Math.pow(1-e,3)));cam.position.copy(c.target).add(v);this._need=true;this._loop();if(e<1)requestAnimationFrame(anim);};anim();}
+  // підписи не налазять один на одного: ближча мітка важливіша, біля правого краю підпис стає ліворуч
+  _declutter(w){
+    const on=this.labels.filter(l=>l.vis).sort((a,b)=>a.z-b.z),busy=on.map(l=>({l,a:l.x-15,b:l.x+15,t:l.y-15,d:l.y+15}));
+    on.forEach(l=>{const s=l.el.lastChild,m=l.mini?6:0;l.w=s.offsetWidth||l.w||90;
+      const free=(a,b)=>a>=4&&b<=w-4&&busy.every(o=>o.l===l||b+m<o.a||a-m>o.b||l.y+15+m<o.t||l.y-15-m>o.d);
+      const R=[l.x+22,l.x+22+l.w],L=[l.x-22-l.w,l.x-22];const order=l.left?[L,R]:[R,L];const pick=order.find(q=>free(...q));
+      l.mini=!pick;if(pick){l.left=pick===L;busy.push({l,a:pick[0],b:pick[1],t:l.y-15,d:l.y+15});}
+      l.el.classList.toggle('mini',l.mini);l.el.classList.toggle('left',!!l.left);s.style.transform=l.left?`translateX(${-(l.w+44)}px)`:'';});
+  }
   _loop(){
     if(this._raf)return;
     const tick=t=>{this._raf=0;if(!this.visible||document.hidden)return;
@@ -409,7 +422,9 @@ class SchoolModel{
       this.renderer.render(this.scene,this.camera);
       const w=this.wrap.clientWidth,h=this.wrap.clientHeight;const v=new THREE.Vector3();
       for(const l of this.labels){v.copy(l.pos).project(this.camera);const vis=v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05;
-        l.el.style.transform=`translate(${(v.x+1)/2*w}px,${(1-v.y)/2*h}px)`;l.el.classList.toggle('on',vis);}
+        l.x=(v.x+1)/2*w;l.y=(1-v.y)/2*h;l.z=v.z;l.vis=vis;
+        l.el.style.transform=`translate(${l.x}px,${l.y}px)`;l.el.classList.toggle('on',vis);}
+      this._declutter(w);
       this._raf=requestAnimationFrame(tick);};
     this._raf=requestAnimationFrame(tick);
   }
