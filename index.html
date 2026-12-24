@@ -272,7 +272,7 @@ mark{background:rgba(242,179,61,.45);color:inherit;border-radius:3px;padding:0 2
 html.r-lock,html.r-lock body{overflow:hidden}
 #reader{position:fixed;inset:0;z-index:150;pointer-events:none}
 #reader .r-back{position:absolute;inset:0;background:rgba(10,14,40,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity .35s}
-#reader .r-panel{position:absolute;top:0;right:0;bottom:0;width:min(860px,100%);background:var(--cream);box-shadow:-30px 0 80px -30px rgba(0,0,0,.5);
+#reader .r-panel{position:absolute;top:0;right:0;bottom:0;width:min(860px,100%);background:var(--cream);box-shadow:none;
   transform:translateX(102%);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
 #reader.on{pointer-events:auto}#reader.on .r-back{opacity:1}#reader.on .r-panel{transform:none}
 .r-top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1.5px solid var(--line);background:rgba(246,240,228,.95)}
@@ -354,6 +354,7 @@ html.r-lock,html.r-lock body{overflow:hidden}
 .note .more{display:inline-block;margin-top:10px;font-size:13px;font-weight:500;border-bottom:1px solid}
 #plane{position:absolute;top:60px;left:-80px;width:60px;pointer-events:none;opacity:0}
 #plane.go{animation:plane 5s ease-in-out forwards}
+@keyframes planeM{0%{opacity:1;transform:translate(0,0) rotate(8deg)}40%{transform:translate(45vw,-14px) rotate(-6deg)}100%{opacity:1;transform:translate(calc(100vw + 130px),8px) rotate(10deg)}}
 @keyframes plane{0%{opacity:1;transform:translate(0,0) rotate(8deg)}40%{transform:translate(45vw,-40px) rotate(-6deg)}100%{opacity:1;transform:translate(110vw,60px) rotate(10deg)}}
 
 /* ---------- 6. вступ ---------- */
@@ -441,12 +442,12 @@ footer{padding:22px var(--pad) 30px;font-size:13px;background:#0b0f2a;color:rgba
   #hero h1{font-size:36px}
   #hero p{display:none}
   #hero .kicker{font-size:11px;margin-bottom:12px}
-  #hero .cta{margin-top:20px}
-  #hero .btn{padding:13px 18px;font-size:15px}
+  #hero .cta{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #hero .btn{padding:14px 8px;font-size:14.5px;text-align:center;justify-content:center;white-space:nowrap}
   #hero .hs{display:none!important}
   #hero .shade{background:linear-gradient(0deg,rgba(10,14,40,.85) 0%,rgba(10,14,40,.35) 55%,rgba(10,14,40,.1) 100%)}
   #bell{left:var(--pad);right:var(--pad);bottom:24px;max-width:none}
-  .drag{top:22%}
+  .drag{top:22%;white-space:nowrap;text-align:center}
   .hs span{display:none}
   .viewer{height:64svh;min-height:420px;border-radius:22px}
   .room{left:12px;top:12px;right:68px;max-width:none;padding:12px 14px}
@@ -478,7 +479,12 @@ footer{padding:22px var(--pad) 30px;font-size:13px;background:#0b0f2a;color:rgba
   .stat b{font-size:48px}
   .stats{margin-top:30px;gap:20px}
   .cork{padding:26px 18px;gap:22px}
-  .board{padding:22px 16px}
+  .board{padding:24px 24px 22px}
+  #plane{top:26px;width:44px}
+  #plane.go{animation-name:planeM}
+  #admission .cta{flex-wrap:nowrap;gap:8px}
+  #admission .cta .btn{padding:14px 14px;font-size:14.5px;white-space:nowrap;flex:1 1 auto;justify-content:center}
+  #faq input::placeholder{font-size:14px}
   .days button{font-size:22px;padding:2px 8px}
   .grade input{width:130px}
   .clubs{grid-template-columns:1fr}
@@ -496,6 +502,12 @@ footer{padding:22px var(--pad) 30px;font-size:13px;background:#0b0f2a;color:rgba
 }
 
 
+@media (max-width:350px){
+  #hero .cta{grid-template-columns:1fr}
+  #admission .cta{flex-wrap:wrap}
+  .mbar a{font-size:13.5px;padding:12px 6px;white-space:nowrap}
+  .mhint{white-space:nowrap}
+}
 @media (pointer:coarse){
   .viewer,.viewer *{touch-action:none}
   .viewer .route{touch-action:pan-x}
@@ -570,7 +582,7 @@ footer{padding:22px var(--pad) 30px;font-size:13px;background:#0b0f2a;color:rgba
       <div class="mctrls"><button id="mIn" aria-label="Ближче"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="mOut" aria-label="Далі"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
       <div class="mhint">тягніть, щоб крутити</div>
     </div>
-    <p class="walknote" style="opacity:.55">Модель зроблена за планом з OpenStreetMap і фото ліцею. Пропорції приблизні.</p>
+    <p class="walknote" style="opacity:.55">Модель зроблена за аерознімком і фото будівлі, карта довкола — OpenStreetMap. Фасади з боку саду показані приблизно.</p>
   </div>
 </section>
 
@@ -865,7 +877,7 @@ footer{padding:22px var(--pad) 30px;font-size:13px;background:#0b0f2a;color:rgba
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="pano.js?v=6"></script><script src="model.js?v=5"></script><script src="reader.js?v=5"></script>
+<script src="pano.js?v=6"></script><script src="model.js?v=6"></script><script src="reader.js?v=5"></script>
 <script>
 const isTouch=matchMedia('(pointer:coarse)').matches;
 if(isTouch)document.documentElement.classList.add('touch');
